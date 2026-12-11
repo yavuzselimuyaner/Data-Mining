@@ -1,0 +1,34 @@
+WARNING: core mtj jar files are not available as resources to this classloader (jdk.internal.loader.ClassLoaders$AppClassLoader@33909752)
+
+Time taken to perform cross-validation: 422.81 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances       13496               67.48   %
+Kappa statistic                          0.481 
+Mean absolute error                      0.2855
+Root mean squared error                  0.3634
+Relative absolute error                 90.4789 %
+Root relative squared error             91.4941 %
+Total Number of Instances            20000     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,240    0,012    0,267      0,240    0,253      0,240    0,760     0,128     Low
+                 0,770    0,209    0,741      0,770    0,755      0,558    0,816     0,708     Medium
+                 0,647    0,224    0,650      0,647    0,649      0,423    0,736     0,576     High
+                 0,525    0,070    0,574      0,525    0,549      0,473    0,814     0,424     Critical
+Weighted Avg.    0,675    0,190    0,672      0,675    0,673      0,486    0,783     0,603     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d   <-- classified as
+   87  192   72   12 |    a = Low
+  158 6741 1597  262 |    b = Medium
+   68 1790 5072  910 |    c = High
+   13  373 1057 1596 |    d = Critical
+

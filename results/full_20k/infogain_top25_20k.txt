@@ -1,0 +1,40 @@
+WARNING: core mtj jar files are not available as resources to this classloader (jdk.internal.loader.ClassLoaders$AppClassLoader@33909752)
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Attribute ranking.
+
+Attribute Evaluator (supervised, Class (nominal): 1 baseSeverity):
+	Information Gain Ranking Filter
+
+Ranked attributes:
+ 0.1142     1583 scripting
+ 0.0973     1644 xss
+ 0.066       359 cross-site
+ 0.0538      614 injection
+ 0.0427     1122 stored
+ 0.0382     1107 sql
+ 0.0335      290 code
+ 0.0224     1570 reflected
+ 0.0221      462 execution
+ 0.0215      296 command
+ 0.0192      358 cross
+ 0.0173     1082 site
+ 0.0173      849 overflow
+ 0.0171      901 plugin
+ 0.017       693 local
+ 0.0152      993 remote
+ 0.0145      634 interaction
+ 0.0142     1501 javascript
+ 0.0142      598 in
+ 0.0142     1433 corruption
+ 0.0138     1006 resolved
+ 0.0135      688 linux
+ 0.0135     1290 vulnerability
+ 0.0134      659 kernel
+ 0.0134      610 information
+
+Selected attributes: 1583,1644,359,614,1122,1107,290,1570,462,296,358,1082,849,901,693,993,634,1501,598,1433,1006,688,1290,659,610 : 25
+

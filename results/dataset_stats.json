@@ -1,0 +1,161 @@
+{
+  "raw_total": 121496,
+  "raw_by_year": {
+    "2019": 17689,
+    "2020": 21142,
+    "2021": 23501,
+    "2022": 27644,
+    "2023": 31520
+  },
+  "excluded_rejected": 6215,
+  "excluded_no_english_desc": 0,
+  "excluded_no_primary_nvd_cvss31": 17265,
+  "excluded_severity_none": 0,
+  "excluded_duplicate_cve_id": 0,
+  "excluded_empty_after_clean": 0,
+  "excluded_exact_duplicate_desc": 3728,
+  "eligible_total": 94288,
+  "eligible_by_year": {
+    "2019": 9995,
+    "2020": 17458,
+    "2021": 19191,
+    "2022": 22884,
+    "2023": 24760
+  },
+  "cleaned_had_url_count": 806,
+  "cleaned_had_cvss_mention_count": 824,
+  "eligible_class_distribution": {
+    "High": 36960,
+    "Critical": 14329,
+    "Medium": 41287,
+    "Low": 1712
+  },
+  "sample_total": 20000,
+  "sample_class_distribution": {
+    "Low": {
+      "count": 363,
+      "pct": 1.81
+    },
+    "Medium": {
+      "count": 8758,
+      "pct": 43.79
+    },
+    "High": {
+      "count": 7840,
+      "pct": 39.2
+    },
+    "Critical": {
+      "count": 3039,
+      "pct": 15.2
+    }
+  },
+  "sample_by_year": {
+    "2019": 2081,
+    "2020": 3732,
+    "2021": 4046,
+    "2022": 4948,
+    "2023": 5193
+  },
+  "cwe_audit_sample": {
+    "missing_count": 174,
+    "nvd_cwe_noinfo_count": 2457,
+    "nvd_cwe_other_count": 698,
+    "unknown_total_count": 3329,
+    "unknown_total_pct": 16.64,
+    "unique_real_cwes": 236,
+    "top_15_cwes": [
+      [
+        "CWE-79",
+        2710
+      ],
+      [
+        "CWE-787",
+        1424
+      ],
+      [
+        "CWE-89",
+        1072
+      ],
+      [
+        "CWE-125",
+        642
+      ],
+      [
+        "CWE-352",
+        598
+      ],
+      [
+        "CWE-22",
+        554
+      ],
+      [
+        "CWE-416",
+        489
+      ],
+      [
+        "CWE-78",
+        442
+      ],
+      [
+        "CWE-20",
+        433
+      ],
+      [
+        "CWE-862",
+        376
+      ],
+      [
+        "CWE-476",
+        363
+      ],
+      [
+        "CWE-120",
+        343
+      ],
+      [
+        "CWE-434",
+        329
+      ],
+      [
+        "CWE-287",
+        294
+      ],
+      [
+        "CWE-401",
+        219
+      ]
+    ]
+  },
+  "description_length_tokens_sample": {
+    "min": 4,
+    "p05": 13,
+    "q1": 24,
+    "median": 36,
+    "mean": 46.86,
+    "q3": 55,
+    "p95": 110,
+    "p99": 217,
+    "max": 531,
+    "iqr": 31,
+    "iqr_upper_fence": 101.5,
+    "iqr_upper_outliers_count": 1223,
+    "iqr_upper_outliers_pct": 6.12,
+    "short_under_10_tokens_count": 271
+  },
+  "temporal_split": {
+    "train_2019_2022_count": 14807,
+    "test_2023_count": 5193,
+    "train_dist": {
+      "Medium": 6331,
+      "High": 5896,
+      "Critical": 2285,
+      "Low": 295
+    },
+    "test_dist": {
+      "Medium": 2427,
+      "Low": 68,
+      "High": 1944,
+      "Critical": 754
+    }
+  }
+}

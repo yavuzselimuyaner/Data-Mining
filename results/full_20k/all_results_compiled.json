@@ -1,0 +1,2533 @@
+{
+  "dataset_stats": {
+    "raw_total": 121496,
+    "raw_by_year": {
+      "2019": 17689,
+      "2020": 21142,
+      "2021": 23501,
+      "2022": 27644,
+      "2023": 31520
+    },
+    "excluded_rejected": 6215,
+    "excluded_no_english_desc": 0,
+    "excluded_no_primary_nvd_cvss31": 17265,
+    "excluded_severity_none": 0,
+    "excluded_duplicate_cve_id": 0,
+    "excluded_empty_after_clean": 0,
+    "excluded_exact_duplicate_desc": 3728,
+    "eligible_total": 94288,
+    "eligible_by_year": {
+      "2019": 9995,
+      "2020": 17458,
+      "2021": 19191,
+      "2022": 22884,
+      "2023": 24760
+    },
+    "cleaned_had_url_count": 806,
+    "cleaned_had_cvss_mention_count": 824,
+    "eligible_class_distribution": {
+      "High": 36960,
+      "Critical": 14329,
+      "Medium": 41287,
+      "Low": 1712
+    },
+    "sample_total": 20000,
+    "sample_class_distribution": {
+      "Low": {
+        "count": 363,
+        "pct": 1.81
+      },
+      "Medium": {
+        "count": 8758,
+        "pct": 43.79
+      },
+      "High": {
+        "count": 7840,
+        "pct": 39.2
+      },
+      "Critical": {
+        "count": 3039,
+        "pct": 15.2
+      }
+    },
+    "sample_by_year": {
+      "2019": 2081,
+      "2020": 3732,
+      "2021": 4046,
+      "2022": 4948,
+      "2023": 5193
+    },
+    "cwe_audit_sample": {
+      "missing_count": 174,
+      "nvd_cwe_noinfo_count": 2457,
+      "nvd_cwe_other_count": 698,
+      "unknown_total_count": 3329,
+      "unknown_total_pct": 16.64,
+      "unique_real_cwes": 236,
+      "top_15_cwes": [
+        [
+          "CWE-79",
+          2710
+        ],
+        [
+          "CWE-787",
+          1424
+        ],
+        [
+          "CWE-89",
+          1072
+        ],
+        [
+          "CWE-125",
+          642
+        ],
+        [
+          "CWE-352",
+          598
+        ],
+        [
+          "CWE-22",
+          554
+        ],
+        [
+          "CWE-416",
+          489
+        ],
+        [
+          "CWE-78",
+          442
+        ],
+        [
+          "CWE-20",
+          433
+        ],
+        [
+          "CWE-862",
+          376
+        ],
+        [
+          "CWE-476",
+          363
+        ],
+        [
+          "CWE-120",
+          343
+        ],
+        [
+          "CWE-434",
+          329
+        ],
+        [
+          "CWE-287",
+          294
+        ],
+        [
+          "CWE-401",
+          219
+        ]
+      ]
+    },
+    "description_length_tokens_sample": {
+      "min": 4,
+      "p05": 13,
+      "q1": 24,
+      "median": 36,
+      "mean": 46.86,
+      "q3": 55,
+      "p95": 110,
+      "p99": 217,
+      "max": 531,
+      "iqr": 31,
+      "iqr_upper_fence": 101.5,
+      "iqr_upper_outliers_count": 1223,
+      "iqr_upper_outliers_pct": 6.12,
+      "short_under_10_tokens_count": 271
+    },
+    "temporal_split": {
+      "train_2019_2022_count": 14807,
+      "test_2023_count": 5193,
+      "train_dist": {
+        "Medium": 6331,
+        "High": 5896,
+        "Critical": 2285,
+        "Low": 295
+      },
+      "test_dist": {
+        "Medium": 2427,
+        "Low": 68,
+        "High": 1944,
+        "Critical": 754
+      }
+    }
+  },
+  "ablation": [
+    {
+      "tag": "none",
+      "label": "No Stopwords + No Stemming",
+      "correct": 11468,
+      "total": 20000,
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "weighted_roc": 0.782,
+      "seconds": 17.48,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      },
+      "confusion_matrix": [
+        [
+          177,
+          89,
+          73,
+          24
+        ],
+        [
+          830,
+          5278,
+          1956,
+          694
+        ],
+        [
+          463,
+          1460,
+          4156,
+          1761
+        ],
+        [
+          95,
+          293,
+          794,
+          1857
+        ]
+      ]
+    },
+    {
+      "tag": "stopwords",
+      "label": "Rainbow Stopwords Only",
+      "correct": 11504,
+      "total": 20000,
+      "accuracy_pct": 57.52,
+      "macro_f1": 0.481,
+      "kappa": 0.3689,
+      "weighted_roc": 0.785,
+      "seconds": 16.17,
+      "per_class": {
+        "Low": {
+          "precision": 0.115,
+          "recall": 0.493,
+          "f1": 0.187,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.748,
+          "recall": 0.599,
+          "f1": 0.665,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.593,
+          "recall": 0.536,
+          "f1": 0.563,
+          "roc": 0.735
+        },
+        "Critical": {
+          "precision": 0.432,
+          "recall": 0.618,
+          "f1": 0.509,
+          "roc": 0.837
+        }
+      },
+      "confusion_matrix": [
+        [
+          179,
+          85,
+          78,
+          21
+        ],
+        [
+          811,
+          5243,
+          2011,
+          693
+        ],
+        [
+          468,
+          1413,
+          4203,
+          1756
+        ],
+        [
+          96,
+          273,
+          791,
+          1879
+        ]
+      ]
+    },
+    {
+      "tag": "stemming",
+      "label": "IteratedLovins Stemmer Only",
+      "correct": 11367,
+      "total": 20000,
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.4725,
+      "kappa": 0.358,
+      "weighted_roc": 0.778,
+      "seconds": 28.11,
+      "per_class": {
+        "Low": {
+          "precision": 0.11,
+          "recall": 0.479,
+          "f1": 0.179,
+          "roc": 0.835
+        },
+        "Medium": {
+          "precision": 0.729,
+          "recall": 0.608,
+          "f1": 0.663,
+          "roc": 0.802
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.518,
+          "f1": 0.554,
+          "roc": 0.729
+        },
+        "Critical": {
+          "precision": 0.422,
+          "recall": 0.596,
+          "f1": 0.494,
+          "roc": 0.828
+        }
+      },
+      "confusion_matrix": [
+        [
+          174,
+          89,
+          79,
+          21
+        ],
+        [
+          825,
+          5322,
+          1881,
+          730
+        ],
+        [
+          494,
+          1552,
+          4059,
+          1735
+        ],
+        [
+          89,
+          342,
+          796,
+          1812
+        ]
+      ]
+    },
+    {
+      "tag": "both",
+      "label": "Rainbow Stopwords + Stemming",
+      "correct": 11367,
+      "total": 20000,
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.472,
+      "kappa": 0.358,
+      "weighted_roc": 0.779,
+      "seconds": 27.09,
+      "per_class": {
+        "Low": {
+          "precision": 0.108,
+          "recall": 0.477,
+          "f1": 0.176,
+          "roc": 0.832
+        },
+        "Medium": {
+          "precision": 0.732,
+          "recall": 0.608,
+          "f1": 0.664,
+          "roc": 0.804
+        },
+        "High": {
+          "precision": 0.592,
+          "recall": 0.519,
+          "f1": 0.553,
+          "roc": 0.729
+        },
+        "Critical": {
+          "precision": 0.423,
+          "recall": 0.594,
+          "f1": 0.495,
+          "roc": 0.83
+        }
+      },
+      "confusion_matrix": [
+        [
+          173,
+          92,
+          78,
+          20
+        ],
+        [
+          820,
+          5322,
+          1911,
+          705
+        ],
+        [
+          516,
+          1524,
+          4066,
+          1734
+        ],
+        [
+          90,
+          330,
+          813,
+          1806
+        ]
+      ]
+    }
+  ],
+  "main": [
+    {
+      "classifier": "ZeroR",
+      "feature_set": "Baseline (None)",
+      "correct": 8758,
+      "total": 20000,
+      "accuracy_pct": 43.79,
+      "macro_f1": 0.1522,
+      "kappa": 0.0,
+      "weighted_roc": 0.5,
+      "seconds": 1.21,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.497
+        },
+        "Medium": {
+          "precision": 0.438,
+          "recall": 1.0,
+          "f1": 0.609,
+          "roc": 0.5
+        },
+        "High": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Critical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          363,
+          0,
+          0
+        ],
+        [
+          0,
+          8758,
+          0,
+          0
+        ],
+        [
+          0,
+          7840,
+          0,
+          0
+        ],
+        [
+          0,
+          3039,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "All TF-IDF (W=1000)",
+      "correct": 11468,
+      "total": 20000,
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "weighted_roc": 0.782,
+      "seconds": 17.68,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      },
+      "confusion_matrix": [
+        [
+          177,
+          89,
+          73,
+          24
+        ],
+        [
+          830,
+          5278,
+          1956,
+          694
+        ],
+        [
+          463,
+          1460,
+          4156,
+          1761
+        ],
+        [
+          95,
+          293,
+          794,
+          1857
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-1000 InfoGain",
+      "correct": 11368,
+      "total": 20000,
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.473,
+      "kappa": 0.3608,
+      "weighted_roc": 0.78,
+      "seconds": 253.55,
+      "per_class": {
+        "Low": {
+          "precision": 0.099,
+          "recall": 0.507,
+          "f1": 0.166,
+          "roc": 0.837
+        },
+        "Medium": {
+          "precision": 0.732,
+          "recall": 0.599,
+          "f1": 0.659,
+          "roc": 0.801
+        },
+        "High": {
+          "precision": 0.599,
+          "recall": 0.527,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.442,
+          "recall": 0.593,
+          "f1": 0.506,
+          "roc": 0.833
+        }
+      },
+      "confusion_matrix": [
+        [
+          184,
+          89,
+          71,
+          19
+        ],
+        [
+          1002,
+          5249,
+          1900,
+          607
+        ],
+        [
+          566,
+          1490,
+          4132,
+          1652
+        ],
+        [
+          101,
+          340,
+          795,
+          1803
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-500 InfoGain",
+      "correct": 10993,
+      "total": 20000,
+      "accuracy_pct": 54.97,
+      "macro_f1": 0.4575,
+      "kappa": 0.3412,
+      "weighted_roc": 0.774,
+      "seconds": 285.32,
+      "per_class": {
+        "Low": {
+          "precision": 0.078,
+          "recall": 0.493,
+          "f1": 0.135,
+          "roc": 0.825
+        },
+        "Medium": {
+          "precision": 0.73,
+          "recall": 0.577,
+          "f1": 0.645,
+          "roc": 0.795
+        },
+        "High": {
+          "precision": 0.589,
+          "recall": 0.506,
+          "f1": 0.544,
+          "roc": 0.726
+        },
+        "Critical": {
+          "precision": 0.442,
+          "recall": 0.591,
+          "f1": 0.506,
+          "roc": 0.832
+        }
+      },
+      "confusion_matrix": [
+        [
+          179,
+          85,
+          81,
+          18
+        ],
+        [
+          1217,
+          5054,
+          1904,
+          583
+        ],
+        [
+          774,
+          1440,
+          3965,
+          1661
+        ],
+        [
+          121,
+          341,
+          782,
+          1795
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-200 InfoGain",
+      "correct": 10938,
+      "total": 20000,
+      "accuracy_pct": 54.69,
+      "macro_f1": 0.451,
+      "kappa": 0.3328,
+      "weighted_roc": 0.769,
+      "seconds": 267.95,
+      "per_class": {
+        "Low": {
+          "precision": 0.071,
+          "recall": 0.427,
+          "f1": 0.121,
+          "roc": 0.81
+        },
+        "Medium": {
+          "precision": 0.73,
+          "recall": 0.563,
+          "f1": 0.636,
+          "roc": 0.794
+        },
+        "High": {
+          "precision": 0.572,
+          "recall": 0.529,
+          "f1": 0.55,
+          "roc": 0.718
+        },
+        "Critical": {
+          "precision": 0.447,
+          "recall": 0.56,
+          "f1": 0.497,
+          "roc": 0.824
+        }
+      },
+      "confusion_matrix": [
+        [
+          155,
+          95,
+          97,
+          16
+        ],
+        [
+          1191,
+          4932,
+          2123,
+          512
+        ],
+        [
+          745,
+          1371,
+          4150,
+          1574
+        ],
+        [
+          98,
+          358,
+          882,
+          1701
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (SGD)",
+      "feature_set": "All TF-IDF (W=1000)",
+      "correct": 13394,
+      "total": 20000,
+      "accuracy_pct": 66.97,
+      "macro_f1": 0.5488,
+      "kappa": 0.4729,
+      "weighted_roc": 0.777,
+      "seconds": 370.6,
+      "per_class": {
+        "Low": {
+          "precision": 0.266,
+          "recall": 0.248,
+          "f1": 0.257,
+          "roc": 0.744
+        },
+        "Medium": {
+          "precision": 0.737,
+          "recall": 0.76,
+          "f1": 0.748,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.644,
+          "recall": 0.647,
+          "f1": 0.646,
+          "roc": 0.728
+        },
+        "Critical": {
+          "precision": 0.572,
+          "recall": 0.518,
+          "f1": 0.544,
+          "roc": 0.817
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          186,
+          76,
+          11
+        ],
+        [
+          158,
+          6656,
+          1670,
+          274
+        ],
+        [
+          75,
+          1799,
+          5073,
+          893
+        ],
+        [
+          15,
+          392,
+          1057,
+          1575
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (SGD)",
+      "feature_set": "Top-1000 InfoGain",
+      "correct": 13501,
+      "total": 20000,
+      "accuracy_pct": 67.5,
+      "macro_f1": 0.5365,
+      "kappa": 0.4771,
+      "weighted_roc": 0.779,
+      "seconds": 572.98,
+      "per_class": {
+        "Low": {
+          "precision": 0.301,
+          "recall": 0.154,
+          "f1": 0.204,
+          "roc": 0.74
+        },
+        "Medium": {
+          "precision": 0.74,
+          "recall": 0.771,
+          "f1": 0.756,
+          "roc": 0.813
+        },
+        "High": {
+          "precision": 0.639,
+          "recall": 0.661,
+          "f1": 0.65,
+          "roc": 0.729
+        },
+        "Critical": {
+          "precision": 0.584,
+          "recall": 0.496,
+          "f1": 0.536,
+          "roc": 0.816
+        }
+      },
+      "confusion_matrix": [
+        [
+          56,
+          219,
+          79,
+          9
+        ],
+        [
+          80,
+          6756,
+          1694,
+          228
+        ],
+        [
+          44,
+          1778,
+          5183,
+          835
+        ],
+        [
+          6,
+          372,
+          1155,
+          1506
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (SGD)",
+      "feature_set": "Top-500 InfoGain",
+      "correct": 13413,
+      "total": 20000,
+      "accuracy_pct": 67.06,
+      "macro_f1": 0.5195,
+      "kappa": 0.4658,
+      "weighted_roc": 0.772,
+      "seconds": 489.44,
+      "per_class": {
+        "Low": {
+          "precision": 0.557,
+          "recall": 0.094,
+          "f1": 0.16,
+          "roc": 0.714
+        },
+        "Medium": {
+          "precision": 0.733,
+          "recall": 0.773,
+          "f1": 0.753,
+          "roc": 0.808
+        },
+        "High": {
+          "precision": 0.624,
+          "recall": 0.662,
+          "f1": 0.643,
+          "roc": 0.722
+        },
+        "Critical": {
+          "precision": 0.594,
+          "recall": 0.466,
+          "f1": 0.522,
+          "roc": 0.806
+        }
+      },
+      "confusion_matrix": [
+        [
+          34,
+          239,
+          85,
+          5
+        ],
+        [
+          19,
+          6773,
+          1777,
+          189
+        ],
+        [
+          6,
+          1869,
+          5189,
+          776
+        ],
+        [
+          2,
+          359,
+          1261,
+          1417
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (SGD)",
+      "feature_set": "Top-200 InfoGain",
+      "correct": 12968,
+      "total": 20000,
+      "accuracy_pct": 64.84,
+      "macro_f1": 0.453,
+      "kappa": 0.4217,
+      "weighted_roc": 0.75,
+      "seconds": 446.56,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.0
+        },
+        "Medium": {
+          "precision": 0.704,
+          "recall": 0.773,
+          "f1": 0.737,
+          "roc": 0.79
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.649,
+          "f1": 0.622,
+          "roc": 0.698
+        },
+        "Critical": {
+          "precision": 0.6,
+          "recall": 0.364,
+          "f1": 0.453,
+          "roc": 0.778
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          261,
+          97,
+          5
+        ],
+        [
+          1,
+          6774,
+          1855,
+          128
+        ],
+        [
+          0,
+          2148,
+          5089,
+          603
+        ],
+        [
+          0,
+          440,
+          1494,
+          1105
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (-I 100)",
+      "feature_set": "All TF-IDF (W=1000)",
+      "correct": 13766,
+      "total": 20000,
+      "accuracy_pct": 68.83,
+      "macro_f1": 0.5178,
+      "kappa": 0.4827,
+      "weighted_roc": 0.859,
+      "seconds": 634.56,
+      "per_class": {
+        "Low": {
+          "precision": 0.65,
+          "recall": 0.107,
+          "f1": 0.184,
+          "roc": 0.822
+        },
+        "Medium": {
+          "precision": 0.73,
+          "recall": 0.815,
+          "f1": 0.77,
+          "roc": 0.889
+        },
+        "High": {
+          "precision": 0.637,
+          "recall": 0.718,
+          "f1": 0.675,
+          "roc": 0.819
+        },
+        "Critical": {
+          "precision": 0.729,
+          "recall": 0.317,
+          "f1": 0.442,
+          "roc": 0.882
+        }
+      },
+      "confusion_matrix": [
+        [
+          39,
+          233,
+          89,
+          2
+        ],
+        [
+          16,
+          7134,
+          1561,
+          47
+        ],
+        [
+          5,
+          1896,
+          5630,
+          309
+        ],
+        [
+          0,
+          513,
+          1563,
+          963
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (-I 100)",
+      "feature_set": "Top-1000 InfoGain",
+      "correct": 13772,
+      "total": 20000,
+      "accuracy_pct": 68.86,
+      "macro_f1": 0.5232,
+      "kappa": 0.4843,
+      "weighted_roc": 0.86,
+      "seconds": 814.68,
+      "per_class": {
+        "Low": {
+          "precision": 0.678,
+          "recall": 0.11,
+          "f1": 0.19,
+          "roc": 0.82
+        },
+        "Medium": {
+          "precision": 0.732,
+          "recall": 0.809,
+          "f1": 0.769,
+          "roc": 0.889
+        },
+        "High": {
+          "precision": 0.635,
+          "recall": 0.717,
+          "f1": 0.674,
+          "roc": 0.82
+        },
+        "Critical": {
+          "precision": 0.725,
+          "recall": 0.337,
+          "f1": 0.46,
+          "roc": 0.884
+        }
+      },
+      "confusion_matrix": [
+        [
+          40,
+          232,
+          89,
+          2
+        ],
+        [
+          14,
+          7083,
+          1605,
+          56
+        ],
+        [
+          5,
+          1879,
+          5625,
+          331
+        ],
+        [
+          0,
+          478,
+          1537,
+          1024
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (-I 100)",
+      "feature_set": "Top-500 InfoGain",
+      "correct": 13859,
+      "total": 20000,
+      "accuracy_pct": 69.3,
+      "macro_f1": 0.5328,
+      "kappa": 0.4934,
+      "weighted_roc": 0.86,
+      "seconds": 467.06,
+      "per_class": {
+        "Low": {
+          "precision": 0.632,
+          "recall": 0.118,
+          "f1": 0.2,
+          "roc": 0.818
+        },
+        "Medium": {
+          "precision": 0.739,
+          "recall": 0.808,
+          "f1": 0.772,
+          "roc": 0.89
+        },
+        "High": {
+          "precision": 0.64,
+          "recall": 0.718,
+          "f1": 0.677,
+          "roc": 0.82
+        },
+        "Critical": {
+          "precision": 0.709,
+          "recall": 0.365,
+          "f1": 0.482,
+          "roc": 0.884
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          223,
+          95,
+          2
+        ],
+        [
+          18,
+          7079,
+          1589,
+          72
+        ],
+        [
+          6,
+          1825,
+          5629,
+          380
+        ],
+        [
+          1,
+          446,
+          1484,
+          1108
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (-I 100)",
+      "feature_set": "Top-200 InfoGain",
+      "correct": 13792,
+      "total": 20000,
+      "accuracy_pct": 68.96,
+      "macro_f1": 0.532,
+      "kappa": 0.4897,
+      "weighted_roc": 0.858,
+      "seconds": 548.44,
+      "per_class": {
+        "Low": {
+          "precision": 0.568,
+          "recall": 0.116,
+          "f1": 0.192,
+          "roc": 0.806
+        },
+        "Medium": {
+          "precision": 0.738,
+          "recall": 0.8,
+          "f1": 0.768,
+          "roc": 0.887
+        },
+        "High": {
+          "precision": 0.639,
+          "recall": 0.71,
+          "f1": 0.673,
+          "roc": 0.82
+        },
+        "Critical": {
+          "precision": 0.685,
+          "recall": 0.388,
+          "f1": 0.495,
+          "roc": 0.882
+        }
+      },
+      "confusion_matrix": [
+        [
+          42,
+          228,
+          88,
+          5
+        ],
+        [
+          25,
+          7004,
+          1631,
+          98
+        ],
+        [
+          6,
+          1827,
+          5568,
+          439
+        ],
+        [
+          1,
+          434,
+          1426,
+          1178
+        ]
+      ]
+    }
+  ],
+  "class_weighting": [
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "scheme": "Natural Distribution",
+      "correct": 11468,
+      "total": 20000,
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "weighted_roc": 0.782,
+      "seconds": 17.68,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      },
+      "confusion_matrix": [
+        [
+          177,
+          89,
+          73,
+          24
+        ],
+        [
+          830,
+          5278,
+          1956,
+          694
+        ],
+        [
+          463,
+          1460,
+          4156,
+          1761
+        ],
+        [
+          95,
+          293,
+          794,
+          1857
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "scheme": "ClassBalancer",
+      "correct": 11275,
+      "total": 20000,
+      "accuracy_pct": 56.38,
+      "macro_f1": 0.4708,
+      "kappa": 0.3585,
+      "weighted_roc": 0.779,
+      "seconds": 17.06,
+      "per_class": {
+        "Low": {
+          "precision": 0.102,
+          "recall": 0.499,
+          "f1": 0.17,
+          "roc": 0.83
+        },
+        "Medium": {
+          "precision": 0.742,
+          "recall": 0.588,
+          "f1": 0.656,
+          "roc": 0.802
+        },
+        "High": {
+          "precision": 0.6,
+          "recall": 0.514,
+          "f1": 0.554,
+          "roc": 0.73
+        },
+        "Critical": {
+          "precision": 0.418,
+          "recall": 0.629,
+          "f1": 0.503,
+          "roc": 0.831
+        }
+      },
+      "confusion_matrix": [
+        [
+          181,
+          91,
+          65,
+          26
+        ],
+        [
+          932,
+          5150,
+          1896,
+          780
+        ],
+        [
+          540,
+          1415,
+          4031,
+          1854
+        ],
+        [
+          116,
+          287,
+          723,
+          1913
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (All)",
+      "scheme": "Natural Distribution",
+      "correct": 13394,
+      "total": 20000,
+      "accuracy_pct": 66.97,
+      "macro_f1": 0.5488,
+      "kappa": 0.4729,
+      "weighted_roc": 0.777,
+      "seconds": 370.6,
+      "per_class": {
+        "Low": {
+          "precision": 0.266,
+          "recall": 0.248,
+          "f1": 0.257,
+          "roc": 0.744
+        },
+        "Medium": {
+          "precision": 0.737,
+          "recall": 0.76,
+          "f1": 0.748,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.644,
+          "recall": 0.647,
+          "f1": 0.646,
+          "roc": 0.728
+        },
+        "Critical": {
+          "precision": 0.572,
+          "recall": 0.518,
+          "f1": 0.544,
+          "roc": 0.817
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          186,
+          76,
+          11
+        ],
+        [
+          158,
+          6656,
+          1670,
+          274
+        ],
+        [
+          75,
+          1799,
+          5073,
+          893
+        ],
+        [
+          15,
+          392,
+          1057,
+          1575
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (All)",
+      "scheme": "ClassBalancer",
+      "correct": 12485,
+      "total": 20000,
+      "accuracy_pct": 62.42,
+      "macro_f1": 0.5152,
+      "kappa": 0.4217,
+      "weighted_roc": 0.758,
+      "seconds": 394.84,
+      "per_class": {
+        "Low": {
+          "precision": 0.171,
+          "recall": 0.317,
+          "f1": 0.222,
+          "roc": 0.749
+        },
+        "Medium": {
+          "precision": 0.727,
+          "recall": 0.705,
+          "f1": 0.716,
+          "roc": 0.793
+        },
+        "High": {
+          "precision": 0.633,
+          "recall": 0.548,
+          "f1": 0.587,
+          "roc": 0.7
+        },
+        "Critical": {
+          "precision": 0.469,
+          "recall": 0.626,
+          "f1": 0.536,
+          "roc": 0.81
+        }
+      },
+      "confusion_matrix": [
+        [
+          115,
+          150,
+          75,
+          23
+        ],
+        [
+          343,
+          6172,
+          1682,
+          561
+        ],
+        [
+          176,
+          1799,
+          4296,
+          1569
+        ],
+        [
+          37,
+          365,
+          735,
+          1902
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (Top-500)",
+      "scheme": "Natural Distribution",
+      "correct": 13859,
+      "total": 20000,
+      "accuracy_pct": 69.3,
+      "macro_f1": 0.5328,
+      "kappa": 0.4934,
+      "weighted_roc": 0.86,
+      "seconds": 467.06,
+      "per_class": {
+        "Low": {
+          "precision": 0.632,
+          "recall": 0.118,
+          "f1": 0.2,
+          "roc": 0.818
+        },
+        "Medium": {
+          "precision": 0.739,
+          "recall": 0.808,
+          "f1": 0.772,
+          "roc": 0.89
+        },
+        "High": {
+          "precision": 0.64,
+          "recall": 0.718,
+          "f1": 0.677,
+          "roc": 0.82
+        },
+        "Critical": {
+          "precision": 0.709,
+          "recall": 0.365,
+          "f1": 0.482,
+          "roc": 0.884
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          223,
+          95,
+          2
+        ],
+        [
+          18,
+          7079,
+          1589,
+          72
+        ],
+        [
+          6,
+          1825,
+          5629,
+          380
+        ],
+        [
+          1,
+          446,
+          1484,
+          1108
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (Top-500)",
+      "scheme": "ClassBalancer",
+      "correct": 13597,
+      "total": 20000,
+      "accuracy_pct": 67.98,
+      "macro_f1": 0.5627,
+      "kappa": 0.4886,
+      "weighted_roc": 0.85,
+      "seconds": 325.07,
+      "per_class": {
+        "Low": {
+          "precision": 0.426,
+          "recall": 0.207,
+          "f1": 0.278,
+          "roc": 0.835
+        },
+        "Medium": {
+          "precision": 0.756,
+          "recall": 0.752,
+          "f1": 0.754,
+          "roc": 0.879
+        },
+        "High": {
+          "precision": 0.64,
+          "recall": 0.672,
+          "f1": 0.656,
+          "roc": 0.806
+        },
+        "Critical": {
+          "precision": 0.578,
+          "recall": 0.549,
+          "f1": 0.563,
+          "roc": 0.88
+        }
+      },
+      "confusion_matrix": [
+        [
+          75,
+          175,
+          105,
+          8
+        ],
+        [
+          80,
+          6586,
+          1827,
+          265
+        ],
+        [
+          18,
+          1608,
+          5267,
+          947
+        ],
+        [
+          3,
+          341,
+          1026,
+          1669
+        ]
+      ]
+    }
+  ],
+  "desc_vs_cwe": [
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "setup": "Description Only",
+      "correct": 11468,
+      "total": 20000,
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "weighted_roc": 0.782,
+      "seconds": 17.68,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      },
+      "confusion_matrix": [
+        [
+          177,
+          89,
+          73,
+          24
+        ],
+        [
+          830,
+          5278,
+          1956,
+          694
+        ],
+        [
+          463,
+          1460,
+          4156,
+          1761
+        ],
+        [
+          95,
+          293,
+          794,
+          1857
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "setup": "Description + CWE ID",
+      "correct": 11549,
+      "total": 20000,
+      "accuracy_pct": 57.74,
+      "macro_f1": 0.4818,
+      "kappa": 0.3722,
+      "weighted_roc": 0.787,
+      "seconds": 21.56,
+      "per_class": {
+        "Low": {
+          "precision": 0.114,
+          "recall": 0.499,
+          "f1": 0.185,
+          "roc": 0.844
+        },
+        "Medium": {
+          "precision": 0.749,
+          "recall": 0.607,
+          "f1": 0.671,
+          "roc": 0.811
+        },
+        "High": {
+          "precision": 0.598,
+          "recall": 0.534,
+          "f1": 0.564,
+          "roc": 0.738
+        },
+        "Critical": {
+          "precision": 0.433,
+          "recall": 0.612,
+          "f1": 0.507,
+          "roc": 0.837
+        }
+      },
+      "confusion_matrix": [
+        [
+          181,
+          89,
+          69,
+          24
+        ],
+        [
+          844,
+          5318,
+          1954,
+          642
+        ],
+        [
+          468,
+          1410,
+          4190,
+          1772
+        ],
+        [
+          100,
+          283,
+          796,
+          1860
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (All)",
+      "setup": "Description Only",
+      "correct": 13394,
+      "total": 20000,
+      "accuracy_pct": 66.97,
+      "macro_f1": 0.5488,
+      "kappa": 0.4729,
+      "weighted_roc": 0.777,
+      "seconds": 370.6,
+      "per_class": {
+        "Low": {
+          "precision": 0.266,
+          "recall": 0.248,
+          "f1": 0.257,
+          "roc": 0.744
+        },
+        "Medium": {
+          "precision": 0.737,
+          "recall": 0.76,
+          "f1": 0.748,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.644,
+          "recall": 0.647,
+          "f1": 0.646,
+          "roc": 0.728
+        },
+        "Critical": {
+          "precision": 0.572,
+          "recall": 0.518,
+          "f1": 0.544,
+          "roc": 0.817
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          186,
+          76,
+          11
+        ],
+        [
+          158,
+          6656,
+          1670,
+          274
+        ],
+        [
+          75,
+          1799,
+          5073,
+          893
+        ],
+        [
+          15,
+          392,
+          1057,
+          1575
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (All)",
+      "setup": "Description + CWE ID",
+      "correct": 13496,
+      "total": 20000,
+      "accuracy_pct": 67.48,
+      "macro_f1": 0.5515,
+      "kappa": 0.481,
+      "weighted_roc": 0.783,
+      "seconds": 422.81,
+      "per_class": {
+        "Low": {
+          "precision": 0.267,
+          "recall": 0.24,
+          "f1": 0.253,
+          "roc": 0.76
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.77,
+          "f1": 0.755,
+          "roc": 0.816
+        },
+        "High": {
+          "precision": 0.65,
+          "recall": 0.647,
+          "f1": 0.649,
+          "roc": 0.736
+        },
+        "Critical": {
+          "precision": 0.574,
+          "recall": 0.525,
+          "f1": 0.549,
+          "roc": 0.814
+        }
+      },
+      "confusion_matrix": [
+        [
+          87,
+          192,
+          72,
+          12
+        ],
+        [
+          158,
+          6741,
+          1597,
+          262
+        ],
+        [
+          68,
+          1790,
+          5072,
+          910
+        ],
+        [
+          13,
+          373,
+          1057,
+          1596
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (Top-500)",
+      "setup": "Description Only",
+      "correct": 13859,
+      "total": 20000,
+      "accuracy_pct": 69.3,
+      "macro_f1": 0.5328,
+      "kappa": 0.4934,
+      "weighted_roc": 0.86,
+      "seconds": 467.06,
+      "per_class": {
+        "Low": {
+          "precision": 0.632,
+          "recall": 0.118,
+          "f1": 0.2,
+          "roc": 0.818
+        },
+        "Medium": {
+          "precision": 0.739,
+          "recall": 0.808,
+          "f1": 0.772,
+          "roc": 0.89
+        },
+        "High": {
+          "precision": 0.64,
+          "recall": 0.718,
+          "f1": 0.677,
+          "roc": 0.82
+        },
+        "Critical": {
+          "precision": 0.709,
+          "recall": 0.365,
+          "f1": 0.482,
+          "roc": 0.884
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          223,
+          95,
+          2
+        ],
+        [
+          18,
+          7079,
+          1589,
+          72
+        ],
+        [
+          6,
+          1825,
+          5629,
+          380
+        ],
+        [
+          1,
+          446,
+          1484,
+          1108
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (Top-500)",
+      "setup": "Description + CWE ID",
+      "correct": 13974,
+      "total": 20000,
+      "accuracy_pct": 69.87,
+      "macro_f1": 0.5373,
+      "kappa": 0.5044,
+      "weighted_roc": 0.867,
+      "seconds": 443.53,
+      "per_class": {
+        "Low": {
+          "precision": 0.569,
+          "recall": 0.113,
+          "f1": 0.189,
+          "roc": 0.832
+        },
+        "Medium": {
+          "precision": 0.754,
+          "recall": 0.801,
+          "f1": 0.777,
+          "roc": 0.895
+        },
+        "High": {
+          "precision": 0.641,
+          "recall": 0.732,
+          "f1": 0.684,
+          "roc": 0.828
+        },
+        "Critical": {
+          "precision": 0.704,
+          "recall": 0.386,
+          "f1": 0.499,
+          "roc": 0.889
+        }
+      },
+      "confusion_matrix": [
+        [
+          41,
+          227,
+          93,
+          2
+        ],
+        [
+          24,
+          7018,
+          1650,
+          66
+        ],
+        [
+          6,
+          1668,
+          5741,
+          425
+        ],
+        [
+          1,
+          394,
+          1470,
+          1174
+        ]
+      ]
+    }
+  ],
+  "temporal": [
+    {
+      "classifier": "ZeroR",
+      "correct": 2427,
+      "total": 5193,
+      "accuracy_pct": 46.74,
+      "macro_f1": 0.1593,
+      "kappa": 0.0,
+      "weighted_roc": 0.5,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Medium": {
+          "precision": 0.467,
+          "recall": 1.0,
+          "f1": 0.637,
+          "roc": 0.5
+        },
+        "High": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Critical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          2427,
+          0,
+          0
+        ],
+        [
+          0,
+          1944,
+          0,
+          0
+        ],
+        [
+          0,
+          754,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "correct": 3011,
+      "total": 5193,
+      "accuracy_pct": 57.98,
+      "macro_f1": 0.4665,
+      "kappa": 0.3639,
+      "weighted_roc": 0.787,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.093,
+          "recall": 0.456,
+          "f1": 0.155,
+          "roc": 0.815
+        },
+        "Medium": {
+          "precision": 0.723,
+          "recall": 0.686,
+          "f1": 0.704,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.599,
+          "recall": 0.419,
+          "f1": 0.493,
+          "roc": 0.737
+        },
+        "Critical": {
+          "precision": 0.418,
+          "recall": 0.666,
+          "f1": 0.514,
+          "roc": 0.845
+        }
+      },
+      "confusion_matrix": [
+        [
+          31,
+          23,
+          8,
+          6
+        ],
+        [
+          184,
+          1664,
+          388,
+          191
+        ],
+        [
+          96,
+          533,
+          814,
+          501
+        ],
+        [
+          22,
+          82,
+          148,
+          502
+        ]
+      ]
+    },
+    {
+      "classifier": "LinearSVM (SGD, All)",
+      "correct": 3356,
+      "total": 5193,
+      "accuracy_pct": 64.63,
+      "macro_f1": 0.5188,
+      "kappa": 0.433,
+      "weighted_roc": 0.766,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.214,
+          "recall": 0.309,
+          "f1": 0.253,
+          "roc": 0.746
+        },
+        "Medium": {
+          "precision": 0.754,
+          "recall": 0.761,
+          "f1": 0.757,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.607,
+          "recall": 0.577,
+          "f1": 0.592,
+          "roc": 0.705
+        },
+        "Critical": {
+          "precision": 0.459,
+          "recall": 0.487,
+          "f1": 0.473,
+          "roc": 0.799
+        }
+      },
+      "confusion_matrix": [
+        [
+          21,
+          34,
+          12,
+          1
+        ],
+        [
+          59,
+          1846,
+          406,
+          116
+        ],
+        [
+          17,
+          490,
+          1122,
+          315
+        ],
+        [
+          1,
+          77,
+          309,
+          367
+        ]
+      ]
+    },
+    {
+      "classifier": "RandomForest (Top-500)",
+      "correct": 3534,
+      "total": 5193,
+      "accuracy_pct": 68.05,
+      "macro_f1": 0.4848,
+      "kappa": 0.4659,
+      "weighted_roc": 0.851,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.364,
+          "recall": 0.059,
+          "f1": 0.101,
+          "roc": 0.791
+        },
+        "Medium": {
+          "precision": 0.755,
+          "recall": 0.808,
+          "f1": 0.78,
+          "roc": 0.884
+        },
+        "High": {
+          "precision": 0.612,
+          "recall": 0.683,
+          "f1": 0.646,
+          "roc": 0.804
+        },
+        "Critical": {
+          "precision": 0.581,
+          "recall": 0.32,
+          "f1": 0.412,
+          "roc": 0.869
+        }
+      },
+      "confusion_matrix": [
+        [
+          4,
+          46,
+          15,
+          3
+        ],
+        [
+          6,
+          1961,
+          431,
+          29
+        ],
+        [
+          1,
+          473,
+          1328,
+          142
+        ],
+        [
+          0,
+          118,
+          395,
+          241
+        ]
+      ]
+    }
+  ],
+  "error_analysis_2023": {
+    "total_2023_instances": 5193,
+    "total_errors": 1659,
+    "adjacent_error_share_pct": 89.99,
+    "top_confusion_pairs": [
+      [
+        "High -> Medium",
+        473
+      ],
+      [
+        "Medium -> High",
+        431
+      ],
+      [
+        "Critical -> High",
+        395
+      ],
+      [
+        "High -> Critical",
+        142
+      ],
+      [
+        "Critical -> Medium",
+        118
+      ],
+      [
+        "Low -> Medium",
+        46
+      ],
+      [
+        "Medium -> Critical",
+        29
+      ],
+      [
+        "Low -> High",
+        15
+      ]
+    ],
+    "cwe_error_rates_min50": [
+      {
+        "cwe": "CWE-434",
+        "total": 97,
+        "errors": 48,
+        "error_rate_pct": 49.5
+      },
+      {
+        "cwe": "CWE-287",
+        "total": 83,
+        "errors": 41,
+        "error_rate_pct": 49.4
+      },
+      {
+        "cwe": "CWE-89",
+        "total": 353,
+        "errors": 174,
+        "error_rate_pct": 49.3
+      },
+      {
+        "cwe": "CWE-22",
+        "total": 124,
+        "errors": 60,
+        "error_rate_pct": 48.4
+      },
+      {
+        "cwe": "CWE-400",
+        "total": 50,
+        "errors": 23,
+        "error_rate_pct": 46.0
+      },
+      {
+        "cwe": "CWE-94",
+        "total": 58,
+        "errors": 25,
+        "error_rate_pct": 43.1
+      },
+      {
+        "cwe": "Other_CWE",
+        "total": 861,
+        "errors": 360,
+        "error_rate_pct": 41.8
+      },
+      {
+        "cwe": "CWE-125",
+        "total": 137,
+        "errors": 55,
+        "error_rate_pct": 40.1
+      },
+      {
+        "cwe": "CWE-120",
+        "total": 72,
+        "errors": 28,
+        "error_rate_pct": 38.9
+      },
+      {
+        "cwe": "CWE-862",
+        "total": 133,
+        "errors": 49,
+        "error_rate_pct": 36.8
+      },
+      {
+        "cwe": "CWE-863",
+        "total": 56,
+        "errors": 20,
+        "error_rate_pct": 35.7
+      },
+      {
+        "cwe": "CWE-787",
+        "total": 355,
+        "errors": 126,
+        "error_rate_pct": 35.5
+      },
+      {
+        "cwe": "Unknown_CWE",
+        "total": 919,
+        "errors": 309,
+        "error_rate_pct": 33.6
+      },
+      {
+        "cwe": "CWE-77",
+        "total": 73,
+        "errors": 22,
+        "error_rate_pct": 30.1
+      },
+      {
+        "cwe": "CWE-416",
+        "total": 98,
+        "errors": 29,
+        "error_rate_pct": 29.6
+      },
+      {
+        "cwe": "CWE-78",
+        "total": 97,
+        "errors": 22,
+        "error_rate_pct": 22.7
+      },
+      {
+        "cwe": "CWE-352",
+        "total": 242,
+        "errors": 42,
+        "error_rate_pct": 17.4
+      },
+      {
+        "cwe": "CWE-476",
+        "total": 90,
+        "errors": 15,
+        "error_rate_pct": 16.7
+      },
+      {
+        "cwe": "CWE-79",
+        "total": 855,
+        "errors": 32,
+        "error_rate_pct": 3.7
+      }
+    ],
+    "illustrative_examples": {
+      "Critical->High": [
+        {
+          "cve_id": "CVE-2023-5176",
+          "cwe_raw": "CWE-787",
+          "cwe_group": "CWE-787",
+          "actual": "Critical",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 1.0,
+          "description": "memory safety bugs present in firefox 117, firefox esr 115.2, and thunderbird 115.2. some of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could have been exploited to run arbitrary code. this vulnerability affects firefox < 118, firefox esr < 115.3, and thunderbird < 115.3."
+        },
+        {
+          "cve_id": "CVE-2023-4058",
+          "cwe_raw": "CWE-787",
+          "cwe_group": "CWE-787",
+          "actual": "Critical",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 0.95,
+          "description": "memory safety bugs present in firefox 115. some of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could have been exploited to run arbitrary code. this vulnerability affects firefox < 116."
+        },
+        {
+          "cve_id": "CVE-2023-5731",
+          "cwe_raw": "CWE-787",
+          "cwe_group": "CWE-787",
+          "actual": "Critical",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 0.95,
+          "description": "memory safety bugs present in firefox 118. some of these bugs showed evidence of memory corruption and we presume that with enough effort some of these could have been exploited to run arbitrary code. this vulnerability affects firefox < 119."
+        }
+      ],
+      "High->Medium": [
+        {
+          "cve_id": "CVE-2023-37687",
+          "cwe_raw": "CWE-89",
+          "cwe_group": "CWE-89",
+          "actual": "High",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.91,
+          "description": "online nurse hiring system v1.0 was discovered to contain a cross-site scripting (xss) vulnerability in the view request of nurse page in the admin portal."
+        },
+        {
+          "cve_id": "CVE-2023-6946",
+          "cwe_raw": "CWE-352",
+          "cwe_group": "CWE-352",
+          "actual": "High",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.9,
+          "description": "the autotitle for wordpress plugin through 1.0.3 does not have csrf check in place when updating its settings, which could allow attackers to make a logged in admin change them via a csrf attack."
+        },
+        {
+          "cve_id": "CVE-2023-22921",
+          "cwe_raw": "CWE-79",
+          "cwe_group": "CWE-79",
+          "actual": "High",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.83,
+          "description": "a cross-site scripting (xss) vulnerability in the zyxel nbg-418n v2 firmware versions prior to v1.00(aarp.14)c0 could allow a remote authenticated attacker with administrator privileges to store malicious scripts using a web management interface parameter, resulting in denial-of-service (dos) conditions on an affected device."
+        }
+      ],
+      "Medium->High": [
+        {
+          "cve_id": "CVE-2023-22681",
+          "cwe_raw": "CWE-352",
+          "cwe_group": "CWE-352",
+          "actual": "Medium",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 0.92,
+          "description": "cross-site request forgery (csrf) vulnerability in aarvanshinfotech online exam software: eexamhall plugin <= 4.0 versions."
+        },
+        {
+          "cve_id": "CVE-2023-3648",
+          "cwe_raw": "NVD-CWE-Other",
+          "cwe_group": "Unknown_CWE",
+          "actual": "Medium",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 0.85,
+          "description": "kafka dissector crash in wireshark 4.0.0 to 4.0.6 and 3.6.0 to 3.6.14 allows denial of service via packet injection or crafted capture file"
+        },
+        {
+          "cve_id": "CVE-2023-1993",
+          "cwe_raw": "CWE-834",
+          "cwe_group": "Other_CWE",
+          "actual": "Medium",
+          "predicted": "High",
+          "is_error": true,
+          "confidence": 0.84,
+          "description": "lisp dissector large loop in wireshark 4.0.0 to 4.0.4 and 3.6.0 to 3.6.12 allows denial of service via packet injection or crafted capture file"
+        }
+      ],
+      "Low->Medium": [
+        {
+          "cve_id": "CVE-2023-21346",
+          "cwe_raw": "CWE-203",
+          "cwe_group": "Other_CWE",
+          "actual": "Low",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.732,
+          "description": "in the device idle controller, there is a possible way to determine whether an app is installed, without query permissions, due to side channel information disclosure. this could lead to local information disclosure with no additional execution privileges needed. user interaction is not needed for exploitation."
+        },
+        {
+          "cve_id": "CVE-2023-29497",
+          "cwe_raw": "NVD-CWE-noinfo",
+          "cwe_group": "Unknown_CWE",
+          "actual": "Low",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.72,
+          "description": "a privacy issue was addressed with improved handling of temporary files. this issue is fixed in macos sonoma 14. an app may be able to access calendar data saved to a temporary directory."
+        },
+        {
+          "cve_id": "CVE-2023-40138",
+          "cwe_raw": "NVD-CWE-Other",
+          "cwe_group": "Unknown_CWE",
+          "actual": "Low",
+          "predicted": "Medium",
+          "is_error": true,
+          "confidence": 0.7,
+          "description": "in fillui of fillui.java, there is a possible way to view another user's images due to a confused deputy. this could lead to local information disclosure with no additional execution privileges needed. user interaction is not needed for exploitation."
+        }
+      ]
+    }
+  }
+}

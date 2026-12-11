@@ -1,0 +1,10 @@
+# Raw NVD archives (re-downloadable via scripts/prepare_full_dataset.py)
+data/raw/
+
+# Temporary WEKA / Python caches
+__pycache__/
+*.pyc
+results/full_20k/tmp_*
+~$*.docx
+.DS_Store
+Thumbs.db

@@ -1,0 +1,514 @@
+{
+  "ablation_nbm": [
+    {
+      "config": "No Stopwords + No Stemming",
+      "tag": "none",
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "seconds": 17.48,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      }
+    },
+    {
+      "config": "Rainbow Stopwords Only",
+      "tag": "stopwords",
+      "accuracy_pct": 57.52,
+      "macro_f1": 0.481,
+      "kappa": 0.3689,
+      "seconds": 16.17,
+      "per_class": {
+        "Low": {
+          "precision": 0.115,
+          "recall": 0.493,
+          "f1": 0.187,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.748,
+          "recall": 0.599,
+          "f1": 0.665,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.593,
+          "recall": 0.536,
+          "f1": 0.563,
+          "roc": 0.735
+        },
+        "Critical": {
+          "precision": 0.432,
+          "recall": 0.618,
+          "f1": 0.509,
+          "roc": 0.837
+        }
+      }
+    },
+    {
+      "config": "IteratedLovins Stemmer Only",
+      "tag": "stemming",
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.4725,
+      "kappa": 0.358,
+      "seconds": 28.11,
+      "per_class": {
+        "Low": {
+          "precision": 0.11,
+          "recall": 0.479,
+          "f1": 0.179,
+          "roc": 0.835
+        },
+        "Medium": {
+          "precision": 0.729,
+          "recall": 0.608,
+          "f1": 0.663,
+          "roc": 0.802
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.518,
+          "f1": 0.554,
+          "roc": 0.729
+        },
+        "Critical": {
+          "precision": 0.422,
+          "recall": 0.596,
+          "f1": 0.494,
+          "roc": 0.828
+        }
+      }
+    },
+    {
+      "config": "Rainbow Stopwords + Stemming",
+      "tag": "both",
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.472,
+      "kappa": 0.358,
+      "seconds": 27.09,
+      "per_class": {
+        "Low": {
+          "precision": 0.108,
+          "recall": 0.477,
+          "f1": 0.176,
+          "roc": 0.832
+        },
+        "Medium": {
+          "precision": 0.732,
+          "recall": 0.608,
+          "f1": 0.664,
+          "roc": 0.804
+        },
+        "High": {
+          "precision": 0.592,
+          "recall": 0.519,
+          "f1": 0.553,
+          "roc": 0.729
+        },
+        "Critical": {
+          "precision": 0.423,
+          "recall": 0.594,
+          "f1": 0.495,
+          "roc": 0.83
+        }
+      }
+    }
+  ],
+  "main_fast": [
+    {
+      "classifier": "ZeroR",
+      "feature_set": "Baseline (None)",
+      "accuracy_pct": 43.79,
+      "macro_f1": 0.1522,
+      "kappa": 0.0,
+      "seconds": 1.21,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.497
+        },
+        "Medium": {
+          "precision": 0.438,
+          "recall": 1.0,
+          "f1": 0.609,
+          "roc": 0.5
+        },
+        "High": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Critical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        }
+      }
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "All TF-IDF (W=1000)",
+      "accuracy_pct": 57.34,
+      "macro_f1": 0.4785,
+      "kappa": 0.3661,
+      "seconds": 17.68,
+      "per_class": {
+        "Low": {
+          "precision": 0.113,
+          "recall": 0.488,
+          "f1": 0.184,
+          "roc": 0.841
+        },
+        "Medium": {
+          "precision": 0.741,
+          "recall": 0.603,
+          "f1": 0.665,
+          "roc": 0.805
+        },
+        "High": {
+          "precision": 0.596,
+          "recall": 0.53,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.428,
+          "recall": 0.611,
+          "f1": 0.504,
+          "roc": 0.833
+        }
+      }
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-1000 InfoGain",
+      "accuracy_pct": 56.84,
+      "macro_f1": 0.473,
+      "kappa": 0.3608,
+      "seconds": 253.55,
+      "per_class": {
+        "Low": {
+          "precision": 0.099,
+          "recall": 0.507,
+          "f1": 0.166,
+          "roc": 0.837
+        },
+        "Medium": {
+          "precision": 0.732,
+          "recall": 0.599,
+          "f1": 0.659,
+          "roc": 0.801
+        },
+        "High": {
+          "precision": 0.599,
+          "recall": 0.527,
+          "f1": 0.561,
+          "roc": 0.734
+        },
+        "Critical": {
+          "precision": 0.442,
+          "recall": 0.593,
+          "f1": 0.506,
+          "roc": 0.833
+        }
+      }
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-500 InfoGain",
+      "accuracy_pct": 54.97,
+      "macro_f1": 0.4575,
+      "kappa": 0.3412,
+      "seconds": 285.32,
+      "per_class": {
+        "Low": {
+          "precision": 0.078,
+          "recall": 0.493,
+          "f1": 0.135,
+          "roc": 0.825
+        },
+        "Medium": {
+          "precision": 0.73,
+          "recall": 0.577,
+          "f1": 0.645,
+          "roc": 0.795
+        },
+        "High": {
+          "precision": 0.589,
+          "recall": 0.506,
+          "f1": 0.544,
+          "roc": 0.726
+        },
+        "Critical": {
+          "precision": 0.442,
+          "recall": 0.591,
+          "f1": 0.506,
+          "roc": 0.832
+        }
+      }
+    },
+    {
+      "classifier": "NaiveBayesMultinomial",
+      "feature_set": "Top-200 InfoGain",
+      "accuracy_pct": 54.69,
+      "macro_f1": 0.451,
+      "kappa": 0.3328,
+      "seconds": 267.95,
+      "per_class": {
+        "Low": {
+          "precision": 0.071,
+          "recall": 0.427,
+          "f1": 0.121,
+          "roc": 0.81
+        },
+        "Medium": {
+          "precision": 0.73,
+          "recall": 0.563,
+          "f1": 0.636,
+          "roc": 0.794
+        },
+        "High": {
+          "precision": 0.572,
+          "recall": 0.529,
+          "f1": 0.55,
+          "roc": 0.718
+        },
+        "Critical": {
+          "precision": 0.447,
+          "recall": 0.56,
+          "f1": 0.497,
+          "roc": 0.824
+        }
+      }
+    }
+  ],
+  "secondary_fast": [
+    {
+      "experiment": "ClassBalancer + NBM (All TF-IDF)",
+      "accuracy_pct": 56.38,
+      "macro_f1": 0.4708,
+      "kappa": 0.3585,
+      "seconds": 17.06,
+      "per_class": {
+        "Low": {
+          "precision": 0.102,
+          "recall": 0.499,
+          "f1": 0.17,
+          "roc": 0.83
+        },
+        "Medium": {
+          "precision": 0.742,
+          "recall": 0.588,
+          "f1": 0.656,
+          "roc": 0.802
+        },
+        "High": {
+          "precision": 0.6,
+          "recall": 0.514,
+          "f1": 0.554,
+          "roc": 0.73
+        },
+        "Critical": {
+          "precision": 0.418,
+          "recall": 0.629,
+          "f1": 0.503,
+          "roc": 0.831
+        }
+      }
+    },
+    {
+      "experiment": "Description + CWE (NBM All)",
+      "accuracy_pct": 57.74,
+      "macro_f1": 0.4818,
+      "kappa": 0.3722,
+      "seconds": 21.56,
+      "per_class": {
+        "Low": {
+          "precision": 0.114,
+          "recall": 0.499,
+          "f1": 0.185,
+          "roc": 0.844
+        },
+        "Medium": {
+          "precision": 0.749,
+          "recall": 0.607,
+          "f1": 0.671,
+          "roc": 0.811
+        },
+        "High": {
+          "precision": 0.598,
+          "recall": 0.534,
+          "f1": 0.564,
+          "roc": 0.738
+        },
+        "Critical": {
+          "precision": 0.433,
+          "recall": 0.612,
+          "f1": 0.507,
+          "roc": 0.837
+        }
+      }
+    }
+  ],
+  "temporal": [
+    {
+      "classifier": "ZeroR",
+      "accuracy_pct": 46.74,
+      "macro_f1": 0.1593,
+      "kappa": 0.0,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Medium": {
+          "precision": 0.467,
+          "recall": 1.0,
+          "f1": 0.637,
+          "roc": 0.5
+        },
+        "High": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        },
+        "Critical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc": 0.5
+        }
+      }
+    },
+    {
+      "classifier": "NaiveBayesMultinomial (All)",
+      "accuracy_pct": 57.98,
+      "macro_f1": 0.4665,
+      "kappa": 0.3639,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.093,
+          "recall": 0.456,
+          "f1": 0.155,
+          "roc": 0.815
+        },
+        "Medium": {
+          "precision": 0.723,
+          "recall": 0.686,
+          "f1": 0.704,
+          "roc": 0.809
+        },
+        "High": {
+          "precision": 0.599,
+          "recall": 0.419,
+          "f1": 0.493,
+          "roc": 0.737
+        },
+        "Critical": {
+          "precision": 0.418,
+          "recall": 0.666,
+          "f1": 0.514,
+          "roc": 0.845
+        }
+      }
+    },
+    {
+      "classifier": "SMO (Top-500 InfoGain)",
+      "accuracy_pct": 50.93,
+      "macro_f1": 0.3905,
+      "kappa": 0.2448,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.048,
+          "recall": 0.456,
+          "f1": 0.088,
+          "roc": 0.75
+        },
+        "Medium": {
+          "precision": 0.609,
+          "recall": 0.716,
+          "f1": 0.658,
+          "roc": 0.733
+        },
+        "High": {
+          "precision": 0.559,
+          "recall": 0.289,
+          "f1": 0.381,
+          "roc": 0.642
+        },
+        "Critical": {
+          "precision": 0.454,
+          "recall": 0.418,
+          "f1": 0.435,
+          "roc": 0.762
+        }
+      }
+    },
+    {
+      "classifier": "RandomForest (Top-500 InfoGain)",
+      "accuracy_pct": 68.05,
+      "macro_f1": 0.4848,
+      "kappa": 0.4659,
+      "seconds": 0.0,
+      "per_class": {
+        "Low": {
+          "precision": 0.364,
+          "recall": 0.059,
+          "f1": 0.101,
+          "roc": 0.791
+        },
+        "Medium": {
+          "precision": 0.755,
+          "recall": 0.808,
+          "f1": 0.78,
+          "roc": 0.884
+        },
+        "High": {
+          "precision": 0.612,
+          "recall": 0.683,
+          "f1": 0.646,
+          "roc": 0.804
+        },
+        "Critical": {
+          "precision": 0.581,
+          "recall": 0.32,
+          "f1": 0.412,
+          "roc": 0.869
+        }
+      }
+    }
+  ]
+}

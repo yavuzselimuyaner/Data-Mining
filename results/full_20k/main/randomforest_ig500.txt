@@ -1,0 +1,65 @@
+WARNING: core mtj jar files are not available as resources to this classloader (jdk.internal.loader.ClassLoaders$AppClassLoader@33909752)
+
+Time taken to test model on training data: 9.05 seconds
+
+=== Error on training data ===
+
+Correctly Classified Instances       19952               99.76   %
+Kappa statistic                          0.9962
+Mean absolute error                      0.0797
+Root mean squared error                  0.121 
+Relative absolute error                 25.2453 %
+Root relative squared error             30.4736 %
+Total Number of Instances            20000     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,994    0,000    1,000      0,994    0,997      0,997    1,000     1,000     Low
+                 0,999    0,001    0,999      0,999    0,999      0,998    1,000     1,000     Medium
+                 0,998    0,002    0,997      0,998    0,997      0,995    1,000     1,000     High
+                 0,993    0,001    0,996      0,993    0,995      0,994    1,000     0,998     Critical
+Weighted Avg.    0,998    0,001    0,998      0,998    0,998      0,996    1,000     0,999     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d   <-- classified as
+  361    2    0    0 |    a = Low
+    0 8748    9    1 |    b = Medium
+    0    6 7824   10 |    c = High
+    0    2   18 3019 |    d = Critical
+
+Time taken to perform cross-validation: 467.06 seconds
+
+
+=== Stratified cross-validation ===
+
+Correctly Classified Instances       13859               69.295  %
+Kappa statistic                          0.4934
+Mean absolute error                      0.2167
+Root mean squared error                  0.3193
+Relative absolute error                 68.6789 %
+Root relative squared error             80.3784 %
+Total Number of Instances            20000     
+
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0,118    0,001    0,632      0,118    0,200      0,269    0,818     0,249     Low
+                 0,808    0,222    0,739      0,808    0,772      0,582    0,890     0,874     Medium
+                 0,718    0,261    0,640      0,718    0,677      0,450    0,820     0,751     High
+                 0,365    0,027    0,709      0,365    0,482      0,452    0,884     0,615     Critical
+Weighted Avg.    0,693    0,203    0,694      0,693    0,680      0,505    0,860     0,775     
+
+
+=== Confusion Matrix ===
+
+    a    b    c    d   <-- classified as
+   43  223   95    2 |    a = Low
+   18 7079 1589   72 |    b = Medium
+    6 1825 5629  380 |    c = High
+    1  446 1484 1108 |    d = Critical
+
