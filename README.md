@@ -90,3 +90,14 @@ python scripts\rebuild_all.py --from-json my_results.json --figures my_figs\ --s
 ```
 
 For the live presentation and demo in WEKA Explorer GUI, follow **[WEKA_LIVE_DEMO_GUIDE.md](WEKA_LIVE_DEMO_GUIDE.md)**.
+
+---
+
+## Ideas to Further Improve Results (Future Work / Extensions)
+
+1. **Unigram + Bigram TF-IDF (`NGramTokenizer`, 1–2 grams):** Captures critical two-word security phrases (`without authentication`, `remote code`, `code execution`, `privilege escalation`, `sql injection`) that unigrams split apart (+2–4 pp expected).
+2. **Ordinal Classification (`OrdinalClassClassifier` in WEKA):** Leverages the ordered severity scale (`Low < Medium < High < Critical`), directly targeting the 89.99% adjacent-tier error pattern.
+3. **Model Ensembling (`Vote`):** Combines `RandomForest` (best Accuracy/ROC), `LinearSVM` (best Macro F1), and `NaiveBayesMultinomial` (best Low Recall).
+4. **Richer NVD Metadata:** Add CPE product type/vendor (`OS`, `Application`, `Hardware`) and advisory reference tags (`Exploit`, `Patch`) alongside `CWE ID`.
+5. **GPU Transformer Fine-Tuning (Colab Pro):** Fine-tune `SecBERT` / `RoBERTa` / `DeBERTa-v3` on all **94,288** clean NVD records (or predict the 8 CVSS v3.1 base metrics separately as in CVSS-BERT) to reach the ~78–82%+ accuracy range.
+

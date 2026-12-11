@@ -1022,10 +1022,13 @@ def build_report(
     )
     add_bullet_p(
         doc,
-        "Unigram Bag-of-Words Ceiling: ",
+        "Unigram Bag-of-Words Ceiling & Ordinal Structure: ",
         "Unigram TF-IDF treats tokens independently and splits multi-word security phrases ('without authentication', "
         "'remote code execution', 'privilege escalation'). Extending StringToWordVector with bigrams (NGramTokenizer "
-        "1–2 grams) or fine-tuning domain-adapted transformers (SecBERT / RoBERTa) is a natural next step.",
+        "1–2 grams), exploiting the ordinal severity hierarchy via WEKA's OrdinalClassClassifier (since 89.99% of "
+        "errors are adjacent-tier), combining Random Forest, Linear SVM, and Multinomial Naive Bayes via a Vote "
+        "ensemble, or fine-tuning domain-adapted transformers (SecBERT / RoBERTa) with CVSS-BERT per-metric "
+        "decomposition are high-impact next steps.",
     )
     add_bullet_p(
         doc,
