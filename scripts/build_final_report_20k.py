@@ -938,7 +938,43 @@ def build_report(
         f"600,000+ records with RoBERTa [4]) and CVSS-BERT (83.8%–96.1% per-metric accuracy on 45,926 records [3]). "
         f"This gap reflects the fundamental trade-off between pre-trained contextual language models requiring GPU "
         f"infrastructure and interpretable, low-cost classical text mining pipelines that run entirely on CPU and "
-        f"expose human-auditable Information Gain features.",
+        f"expose human-auditable Information Gain features. Table 9 summarizes this contextual comparison side by side.",
+    )
+
+    add_table_caption(doc, "Table 9. Contextual Comparison of Our WEKA Models Against Prior Literature")
+    add_styled_table(
+        doc,
+        ["Study", "Dataset & Scale", "Target / CVSS", "Model & Compute", "Reported Result"],
+        [
+            ["Khazaei et al. [1]", "NVD + OSVDB (older corpus)", "CVSS v2 (3 classes)", "TF-IDF + SVM, RF, Fuzzy (CPU)", "Fuzzy >= SVM & RF (classical BoW baseline)"],
+            ["Han et al. [2]", "NVD descriptions", "Qualitative severity", "Word2Vec + 1-Layer CNN (DL)", "Outperformed BoW + multi-class SVM"],
+            ["Shahid & Debar [3]", "45,926 NVD (2018–2020)", "8 CVSS v3.1 metrics", "8 x Fine-tuned BERT (GPU)", "83.8–96.1% per metric; Score MAE = 0.73"],
+            ["Bonhomme & Dulaunoy [4]", "600,000+ multi-source", "4 classes (Low–Crit)", "Fine-tuned RoBERTa (GPU)", "82.8% Accuracy (4-class severity)"],
+            [
+                "Ours — RF (Top-500)",
+                f"{stats['sample_total']:,} NVD (2019–2023)",
+                "4 classes CVSS v3.1",
+                "TF-IDF + InfoGain + RF (CPU)",
+                f"{rf500['accuracy_pct']:.2f}% Acc | {rf500['macro_f1']:.4f} Macro F1 | {rf500['weighted_roc']:.3f} ROC",
+            ],
+            [
+                "Ours — RF + ClassBal.",
+                f"{stats['sample_total']:,} NVD (2019–2023)",
+                "4 classes CVSS v3.1",
+                "TF-IDF + IG + ClassBal + RF (CPU)",
+                f"{rf_bal['accuracy_pct']:.2f}% Acc | {rf_bal['macro_f1']:.4f} Macro F1 | {rf_bal['per_class']['Low']['f1']:.3f} Low F1",
+            ],
+            [
+                "Ours — RF (Desc+CWE)",
+                f"{stats['sample_total']:,} NVD (2019–2023)",
+                "4 classes CVSS v3.1",
+                "TF-IDF + CWE + IG + RF (CPU)",
+                f"{rf_cwe['accuracy_pct']:.2f}% Acc | {rf_cwe['macro_f1']:.4f} Macro F1 | {rf_cwe['weighted_roc']:.3f} ROC",
+            ],
+        ],
+        col_widths_cm=[3.1, 3.0, 2.5, 3.3, 4.1],
+        font_size=8.8,
+        bold_cells={(4, 0), (5, 0), (6, 0)},
     )
 
     add_subsection_heading(doc, "6.2 Domain-Level Error Analysis")
