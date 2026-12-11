@@ -77,11 +77,16 @@ python scripts\run_fast_batch_20k.py
 # 3. Run main Linear SVM (SGD), RandomForest, ClassBalancer, and Description+CWE 10-fold CV
 python scripts\run_heavy_batch_20k.py
 
-# 4. Compile all logs, perform 2023 error analysis, and generate 4 publication figures
-python scripts\analyze_and_plot.py
+# 4 & 5. Compile logs, run 2023 error analysis, redraw all 4 figures, and rebuild the Word report in one command
+python scripts\rebuild_all.py
 
-# 5. Rebuild the submission-ready Word report
-python scripts\build_final_report_20k.py
+# OR rebuild figures + Word report directly from your own edited JSON numbers (without re-running WEKA):
+Copy-Item results\full_20k\all_results_compiled.json my_results.json
+# (edit numbers inside my_results.json)
+python scripts\rebuild_all.py --from-json my_results.json --out Final_Report_Custom.docx
+
+# OR embed your own custom PNG charts (fig1..fig4.png) from a folder:
+python scripts\rebuild_all.py --from-json my_results.json --figures my_figs\ --skip-plots --out Final_Report_Custom.docx
 ```
 
 For the live presentation and demo in WEKA Explorer GUI, follow **[WEKA_LIVE_DEMO_GUIDE.md](WEKA_LIVE_DEMO_GUIDE.md)**.

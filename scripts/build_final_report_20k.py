@@ -11,8 +11,10 @@ Strictly satisfies all Project Guideline (2026-2027 Fall) criteria:
 
 from __future__ import annotations
 
+import argparse
 import io
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -340,8 +342,44 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
     format_run(p_date.add_run("Ankara, Turkey\nDecember 13, 2026"), size=12.0, color=MUTED_RGB)
 
 
-def build_report() -> None:
-    data = json.loads(COMPILED_JSON.read_text(encoding="utf-8"))
+def load_top20_infogain(ig_path: Path) -> list[list[str]]:
+    """Parse WEKA InfoGainAttributeEval output into 10 rows x 6 cols (Rank, InfoGain, Term x 2)."""
+    default_terms = [
+        ("0.1142", "scripting"), ("0.0973", "xss"), ("0.0660", "cross-site"), ("0.0538", "injection"),
+        ("0.0427", "stored"), ("0.0382", "sql"), ("0.0335", "code"), ("0.0224", "reflected"),
+        ("0.0221", "execution"), ("0.0215", "command"), ("0.0192", "cross"), ("0.0173", "site"),
+        ("0.0173", "overflow"), ("0.0171", "plugin"), ("0.0170", "local"), ("0.0152", "remote"),
+        ("0.0145", "interaction"), ("0.0142", "javascript"), ("0.0142", "in"), ("0.0142", "corruption"),
+    ]
+    terms: list[tuple[str, str]] = []
+    if ig_path.exists():
+        raw = ig_path.read_bytes()
+        txt = raw.decode("utf-16") if (raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff")) else raw.decode("utf-8", errors="replace")
+        for line in txt.splitlines():
+            m = re.match(r"^\s*([\d.,]+)\s+\d+\s+(\S+)\s*$", line)
+            if m:
+                score = float(m.group(1).replace(",", "."))
+                term = m.group(2).removeprefix("tok_")
+                terms.append((f"{score:.4f}", term))
+            if len(terms) >= 20:
+                break
+    if len(terms) < 20:
+        terms = default_terms
+    rows = []
+    for i in range(10):
+        s1, t1 = terms[i]
+        s2, t2 = terms[i + 10]
+        rows.append([str(i + 1), s1, t1, str(i + 11), s2, t2])
+    return rows
+
+
+def build_report(
+    compiled_json: Path = COMPILED_JSON,
+    fig_dir: Path = FIG_DIR,
+    output_docx: Path = OUTPUT_DOCX,
+    infogain_txt: Path = Path("results/full_20k/infogain_top25_20k.txt"),
+) -> None:
+    data = json.loads(compiled_json.read_text(encoding="utf-8"))
     stats = data["dataset_stats"]
     ablation = data["ablation"]
     main_rows = data["main"]
@@ -349,6 +387,7 @@ def build_report() -> None:
     cwe_rows = data["desc_vs_cwe"]
     temp_rows = data["temporal"]
     err = data["error_analysis_2023"]
+    zeror_row = next(r for r in main_rows if r["classifier"] == "ZeroR")
 
     doc = Document()
     normal = doc.styles["Normal"]
@@ -551,7 +590,7 @@ def build_report() -> None:
 
     add_figure(
         doc,
-        FIG_DIR / "fig1_class_and_cwe_distribution.png",
+        fig_dir / "fig1_class_and_cwe_distribution.png",
         "Figure 1. (a) Stratified CVSS v3.1 severity class distribution across the 20,000-record dataset, illustrating "
         "severe minority imbalance in the Low class (1.81%); (b) Top-10 most frequent CWE weakness categories.",
     )
@@ -665,22 +704,11 @@ def build_report() -> None:
         "'remote', and 'interaction' directly encode CVSS Attack Vector and User Interaction metrics.",
     )
 
-    add_table_caption(doc, "Table 4. Top-20 Terms Ranked by Information Gain Across the 20,000-Record NVD Corpus")
+    add_table_caption(doc, f"Table 4. Top-20 Terms Ranked by Information Gain Across the {stats['sample_total']:,}-Record NVD Corpus")
     add_styled_table(
         doc,
         ["Rank", "InfoGain", "Term", "Rank", "InfoGain", "Term"],
-        [
-            ["1", "0.1142", "scripting", "11", "0.0192", "cross"],
-            ["2", "0.0973", "xss", "12", "0.0173", "site"],
-            ["3", "0.0660", "cross-site", "13", "0.0173", "overflow"],
-            ["4", "0.0538", "injection", "14", "0.0171", "plugin"],
-            ["5", "0.0427", "stored", "15", "0.0170", "local"],
-            ["6", "0.0382", "sql", "16", "0.0152", "remote"],
-            ["7", "0.0335", "code", "17", "0.0145", "interaction"],
-            ["8", "0.0224", "reflected", "18", "0.0142", "javascript"],
-            ["9", "0.0221", "execution", "19", "0.0142", "in"],
-            ["10", "0.0215", "command", "20", "0.0142", "corruption"],
-        ],
+        load_top20_infogain(infogain_txt),
         col_widths_cm=[1.5, 2.2, 4.3, 1.5, 2.2, 4.3],
         right_align_cols={0, 1, 3, 4},
         font_size=9.5,
@@ -737,7 +765,7 @@ def build_report() -> None:
 
     add_figure(
         doc,
-        FIG_DIR / "fig2_model_comparison_accuracy_macrof1.png",
+        fig_dir / "fig2_model_comparison_accuracy_macrof1.png",
         "Figure 2. Comparison of 10-fold stratified CV Accuracy (%) and Macro F1-score across classifier families "
         "and Information Gain feature budgets against the ZeroR baseline (N = 20,000).",
     )
@@ -766,22 +794,26 @@ def build_report() -> None:
 
     add_figure(
         doc,
-        FIG_DIR / "fig3_confusion_matrix_best_model.png",
+        fig_dir / "fig3_confusion_matrix_best_model.png",
         f"Figure 3. 10-fold CV confusion matrix of the highest-accuracy main model (RandomForest + Top-500 InfoGain, "
         f"{rf500['accuracy_pct']:.2f}% Accuracy, {rf500['weighted_roc']:.3f} Weighted ROC Area, N = 20,000).",
         width_cm=11.5,
     )
 
     add_subsection_heading(doc, "5.2 Class Weighting Comparison (Natural Distribution vs. ClassBalancer)")
+    rf_bal = next(r for r in cw_rows if "RandomForest" in r["classifier"] and "ClassBalancer" in r["scheme"])
+    acc_drop_bal = rf500["accuracy_pct"] - rf_bal["accuracy_pct"]
     add_body_p(
         doc,
-        "To examine whether re-weighting instances mitigates the 1.81% Low minority imbalance, we applied WEKA's "
-        "supervised ClassBalancer filter strictly inside each training fold (after InfoGain selection for Random "
-        "Forest, since InfoGainAttributeEval requires unweighted instances) so all four severity classes receive equal "
-        "total weight during training. Table 6 and Figure 4b reveal a striking result: ClassBalancer increases "
-        "Low-class Recall across every classifier, and for Random Forest (Top-500 InfoGain) it lifts Macro F1 from "
-        "0.5328 to 0.5627—the highest Macro F1 across all experiments—and raises Low F1 from 0.200 to 0.278 "
-        "(Low Recall 11.8% -> 20.7%) with only a 1.32 pp trade-off in overall Accuracy (69.30% -> 67.98%).",
+        f"To examine whether re-weighting instances mitigates the {sd['Low']['pct']:.2f}% Low minority imbalance, we applied WEKA's "
+        f"supervised ClassBalancer filter strictly inside each training fold (after InfoGain selection for Random "
+        f"Forest, since InfoGainAttributeEval requires unweighted instances) so all four severity classes receive equal "
+        f"total weight during training. Table 6 and Figure 4b reveal a striking result: ClassBalancer increases "
+        f"Low-class Recall across every classifier, and for Random Forest (Top-500 InfoGain) it lifts Macro F1 from "
+        f"{rf500['macro_f1']:.4f} to {rf_bal['macro_f1']:.4f} and raises Low F1 from {rf500['per_class']['Low']['f1']:.3f} "
+        f"to {rf_bal['per_class']['Low']['f1']:.3f} (Low Recall {rf500['per_class']['Low']['recall']*100:.1f}% -> "
+        f"{rf_bal['per_class']['Low']['recall']*100:.1f}%) with only a {acc_drop_bal:.2f} pp trade-off in overall Accuracy "
+        f"({rf500['accuracy_pct']:.2f}% -> {rf_bal['accuracy_pct']:.2f}%).",
     )
 
     t6_rows = []
@@ -850,7 +882,7 @@ def build_report() -> None:
 
     add_figure(
         doc,
-        FIG_DIR / "fig4_secondary_experiments.png",
+        fig_dir / "fig4_secondary_experiments.png",
         "Figure 4. (a) Accuracy improvement from adding CWE ID alongside CVE description text; (b) Minority 'Low' "
         "class Recall gains achieved using WEKA ClassBalancer across classifier families.",
     )
@@ -968,11 +1000,12 @@ def build_report() -> None:
     )
 
     add_subsection_heading(doc, "6.4 Conclusion")
+    gain_over_zeror = rf500["accuracy_pct"] - zeror_row["accuracy_pct"]
     add_body_p(
         doc,
         f"This project delivered an end-to-end, reproducible, and leak-free text-mining classification pipeline in "
-        f"WEKA for predicting CVSS v3.1 severity from 20,000 cleaned 2019–2023 NVD CVE descriptions. Our experiments "
-        f"confirmed that classical TF-IDF classifiers substantially outperform the ZeroR baseline (+25.5 pp accuracy "
+        f"WEKA for predicting CVSS v3.1 severity from {stats['sample_total']:,} cleaned 2019–2023 NVD CVE descriptions. Our experiments "
+        f"confirmed that classical TF-IDF classifiers substantially outperform the ZeroR baseline (+{gain_over_zeror:.1f} pp accuracy "
         f"for Random Forest + Top-500 InfoGain), that Information Gain feature selection improves both accuracy and "
         f"speed for tree ensembles while hurting minority recall in linear/generative models when pruned too "
         f"aggressively, that adding CWE categories consistently boosts accuracy (up to {rf_cwe['accuracy_pct']:.2f}%), "
@@ -1014,9 +1047,19 @@ def build_report() -> None:
         p.paragraph_format.space_after = Pt(4)
         format_run(p.add_run(ref), size=12.0)
 
-    doc.save(OUTPUT_DOCX)
-    print(f"Successfully built final report: {OUTPUT_DOCX.resolve()}")
+    doc.save(output_docx)
+    print(f"Successfully built final report: {output_docx.resolve()}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build the COM4569/CMP4569 Final Report (.docx) from compiled JSON & figures.")
+    parser.add_argument("--json", type=Path, default=COMPILED_JSON, help="Path to compiled results JSON.")
+    parser.add_argument("--figures", type=Path, default=FIG_DIR, help="Directory containing fig1..fig4.png.")
+    parser.add_argument("--out", type=Path, default=OUTPUT_DOCX, help="Output .docx file path.")
+    parser.add_argument("--infogain", type=Path, default=Path("results/full_20k/infogain_top25_20k.txt"), help="WEKA InfoGain output .txt.")
+    args = parser.parse_args()
+    build_report(compiled_json=args.json, fig_dir=args.figures, output_docx=args.out, infogain_txt=args.infogain)
 
 
 if __name__ == "__main__":
-    build_report()
+    main()
