@@ -1,0 +1,131 @@
+{
+  "direct_models": [
+    {
+      "model": "LinearSVC | Unigram TF-IDF (Desc)",
+      "seconds": 18.4,
+      "accuracy_pct": 68.61,
+      "macro_f1": 0.5191,
+      "kappa": 0.4908,
+      "per_class_f1": {
+        "Low": 0.105,
+        "Medium": 0.765,
+        "High": 0.659,
+        "Critical": 0.547
+      }
+    },
+    {
+      "model": "LinearSVC | 1-2 Gram TF-IDF (Desc)",
+      "seconds": 30.8,
+      "accuracy_pct": 70.14,
+      "macro_f1": 0.5451,
+      "kappa": 0.5151,
+      "per_class_f1": {
+        "Low": 0.168,
+        "Medium": 0.781,
+        "High": 0.674,
+        "Critical": 0.557
+      }
+    },
+    {
+      "model": "LinearSVC | 1-2 Gram TF-IDF + CWE",
+      "seconds": 32.7,
+      "accuracy_pct": 70.52,
+      "macro_f1": 0.5506,
+      "kappa": 0.5221,
+      "per_class_f1": {
+        "Low": 0.177,
+        "Medium": 0.785,
+        "High": 0.679,
+        "Critical": 0.561
+      }
+    },
+    {
+      "model": "LinearSVC (Balanced) | 1-2 Gram + CWE",
+      "seconds": 35.0,
+      "accuracy_pct": 70.27,
+      "macro_f1": 0.5994,
+      "kappa": 0.5329,
+      "per_class_f1": {
+        "Low": 0.344,
+        "Medium": 0.785,
+        "High": 0.67,
+        "Critical": 0.598
+      }
+    },
+    {
+      "model": "LogReg (L2) | 1-2 Gram TF-IDF + CWE",
+      "seconds": 77.7,
+      "accuracy_pct": 71.05,
+      "macro_f1": 0.5515,
+      "kappa": 0.5301,
+      "per_class_f1": {
+        "Low": 0.166,
+        "Medium": 0.789,
+        "High": 0.687,
+        "Critical": 0.564
+      }
+    },
+    {
+      "model": "LightGBM | 1-2 Gram (Top-3000 chi2) + CWE",
+      "seconds": 477.3,
+      "accuracy_pct": 70.97,
+      "macro_f1": 0.571,
+      "kappa": 0.5309,
+      "per_class_f1": {
+        "Low": 0.242,
+        "Medium": 0.786,
+        "High": 0.688,
+        "Critical": 0.568
+      }
+    }
+  ],
+  "submetric_decomposition": {
+    "per_metric": {
+      "attackVector": {
+        "accuracy_pct": 91.67,
+        "macro_f1": 0.7535
+      },
+      "attackComplexity": {
+        "accuracy_pct": 97.48,
+        "macro_f1": 0.7696
+      },
+      "privilegesRequired": {
+        "accuracy_pct": 81.92,
+        "macro_f1": 0.7596
+      },
+      "userInteraction": {
+        "accuracy_pct": 94.74,
+        "macro_f1": 0.9376
+      },
+      "scope": {
+        "accuracy_pct": 97.1,
+        "macro_f1": 0.9472
+      },
+      "confidentialityImpact": {
+        "accuracy_pct": 86.28,
+        "macro_f1": 0.8462
+      },
+      "integrityImpact": {
+        "accuracy_pct": 86.51,
+        "macro_f1": 0.8632
+      },
+      "availabilityImpact": {
+        "accuracy_pct": 89.13,
+        "macro_f1": 0.6835
+      }
+    },
+    "reconstructed_score_mae": 0.796,
+    "reconstructed_severity": {
+      "accuracy_pct": 71.91,
+      "macro_f1": 0.5769,
+      "kappa": 0.5674,
+      "per_class_f1": {
+        "Low": 0.173,
+        "Medium": 0.791,
+        "High": 0.711,
+        "Critical": 0.632
+      }
+    },
+    "seconds": 70.6
+  }
+}

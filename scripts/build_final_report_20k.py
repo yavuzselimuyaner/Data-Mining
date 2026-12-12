@@ -911,6 +911,87 @@ def build_report(
         font_size=9.5,
     )
 
+    # Optional Extended Python Experiments (if results/advanced_python/advanced_improvements_summary.json exists)
+    adv_path = Path("results/advanced_python/advanced_improvements_summary.json")
+    adv = json.loads(adv_path.read_text(encoding="utf-8")) if adv_path.exists() else None
+    if adv:
+        add_subsection_heading(
+            doc,
+            "5.4 Extended Python Experiments: Bigrams, Gradient Boosting, and 8-Metric CVSS v3.1 Decomposition",
+        )
+        sub_d = adv["submetric_decomposition"]
+        rec_s = sub_d["reconstructed_severity"]
+        bal_svc = next(r for r in adv["direct_models"] if "Balanced" in r["model"])
+        add_body_p(
+            doc,
+            f"To test whether richer n-gram representations, gradient boosting, and metric-level decomposition can "
+            f"push performance beyond WEKA's unigram TF-IDF ceiling, we ran a complementary leak-free 10-fold "
+            f"stratified CV suite in Python (scikit-learn and LightGBM, scripts/run_advanced_improvements.py) on the "
+            f"exact same 20,000 CVE records (Table 9). Expanding from unigrams to 1–2 gram TF-IDF immediately lifted "
+            f"LinearSVC by +1.53 pp (68.61% -> 70.14%), while class-balanced LinearSVC with 1–2 grams and CWE ID "
+            f"achieved our highest overall Macro F1 ({bal_svc['macro_f1']:.4f}) and Low F1 "
+            f"({bal_svc['per_class_f1']['Low']:.3f}) at {bal_svc['accuracy_pct']:.2f}% Accuracy in 35 seconds. "
+            f"Inspired by CVSS-BERT [3], we also predicted each of the 8 CVSS v3.1 base sub-metrics independently "
+            f"(Table 10) and reconstructed the official numeric score and severity tier via the FIRST CVSS v3.1 formula "
+            f"[6]. This 8-metric decomposition achieved {rec_s['accuracy_pct']:.2f}% Accuracy (our highest overall), "
+            f"{rec_s['macro_f1']:.4f} Macro F1, and a numeric Score MAE of {sub_d['reconstructed_score_mae']:.3f} in "
+            f"only {sub_d['seconds']:.1f} seconds on CPU—closely approaching GPU transformer benchmarks [3].",
+        )
+
+        t9_rows = [
+            [
+                r["model"],
+                f"{r['accuracy_pct']:.2f}",
+                f"{r['macro_f1']:.4f}",
+                f"{r['kappa']:.4f}",
+                f"{r['per_class_f1']['Low']:.3f}",
+                f"{r['seconds']:.1f}",
+            ]
+            for r in adv["direct_models"]
+        ]
+        t9_rows.append(
+            [
+                f"8-Metric CVSS v3.1 Decomp. (MAE={sub_d['reconstructed_score_mae']:.3f})",
+                f"{rec_s['accuracy_pct']:.2f}",
+                f"{rec_s['macro_f1']:.4f}",
+                f"{rec_s['kappa']:.4f}",
+                f"{rec_s['per_class_f1']['Low']:.3f}",
+                f"{sub_d['seconds']:.1f}",
+            ]
+        )
+        add_table_caption(
+            doc,
+            "Table 9. Extended Python Benchmark: 1–2 Gram TF-IDF, LightGBM, and 8-Metric CVSS v3.1 Decomposition (N = 20,000, 10-Fold CV)",
+        )
+        add_styled_table(
+            doc,
+            ["Model / Pipeline (Python)", "Acc (%)", "Macro F1", "Kappa", "Low F1", "Time (s)"],
+            t9_rows,
+            col_widths_cm=[7.4, 1.7, 1.8, 1.7, 1.6, 1.8],
+            right_align_cols={1, 2, 3, 4, 5},
+            font_size=9.0,
+            bold_cells={(3, 2), (3, 4), (len(t9_rows) - 1, 1)},
+        )
+
+        pm = sub_d["per_metric"]
+        pm_items = list(pm.items())
+        t10_rows = []
+        for i in range(4):
+            k1, v1 = pm_items[i]
+            k2, v2 = pm_items[i + 4]
+            t10_rows.append(
+                [k1, f"{v1['accuracy_pct']:.2f}%", f"{v1['macro_f1']:.4f}", k2, f"{v2['accuracy_pct']:.2f}%", f"{v2['macro_f1']:.4f}"]
+            )
+        add_table_caption(doc, "Table 10. Per-Metric 10-Fold CV Performance of the 8-Sub-Metric CVSS v3.1 Decomposition")
+        add_styled_table(
+            doc,
+            ["CVSS v3.1 Metric", "Acc (%)", "Macro F1", "CVSS v3.1 Metric", "Acc (%)", "Macro F1"],
+            t10_rows,
+            col_widths_cm=[4.2, 1.9, 1.9, 4.2, 1.9, 1.9],
+            right_align_cols={1, 2, 4, 5},
+            font_size=9.2,
+        )
+
     # =========================================================================
     # SECTION 6. DISCUSSION AND CONCLUSION (10 points)
     # =========================================================================
@@ -938,43 +1019,69 @@ def build_report(
         f"600,000+ records with RoBERTa [4]) and CVSS-BERT (83.8%–96.1% per-metric accuracy on 45,926 records [3]). "
         f"This gap reflects the fundamental trade-off between pre-trained contextual language models requiring GPU "
         f"infrastructure and interpretable, low-cost classical text mining pipelines that run entirely on CPU and "
-        f"expose human-auditable Information Gain features. Table 9 summarizes this contextual comparison side by side.",
+        f"expose human-auditable Information Gain features. Table 11 summarizes this contextual comparison side by side.",
     )
 
-    add_table_caption(doc, "Table 9. Contextual Comparison of Our WEKA Models Against Prior Literature")
+    lit_rows = [
+        ["Khazaei et al. [1]", "NVD + OSVDB (older corpus)", "CVSS v2 (3 classes)", "TF-IDF + SVM, RF, Fuzzy (CPU)", "Fuzzy >= SVM & RF (classical BoW baseline)"],
+        ["Han et al. [2]", "NVD descriptions", "Qualitative severity", "Word2Vec + 1-Layer CNN (DL)", "Outperformed BoW + multi-class SVM"],
+        ["Shahid & Debar [3]", "45,926 NVD (2018–2020)", "8 CVSS v3.1 metrics", "8 x Fine-tuned BERT (GPU)", "83.8–96.1% per metric; Score MAE = 0.73"],
+        ["Bonhomme & Dulaunoy [4]", "600,000+ multi-source", "4 classes (Low–Crit)", "Fine-tuned RoBERTa (GPU)", "82.8% Accuracy (4-class severity)"],
+        [
+            "Ours — WEKA RF (Top-500)",
+            f"{stats['sample_total']:,} NVD (2019–2023)",
+            "4 classes CVSS v3.1",
+            "TF-IDF + InfoGain + RF (CPU)",
+            f"{rf500['accuracy_pct']:.2f}% Acc | {rf500['macro_f1']:.4f} Macro F1 | {rf500['weighted_roc']:.3f} ROC",
+        ],
+        [
+            "Ours — WEKA RF + ClassBal.",
+            f"{stats['sample_total']:,} NVD (2019–2023)",
+            "4 classes CVSS v3.1",
+            "TF-IDF + IG + ClassBal + RF (CPU)",
+            f"{rf_bal['accuracy_pct']:.2f}% Acc | {rf_bal['macro_f1']:.4f} Macro F1 | {rf_bal['per_class']['Low']['f1']:.3f} Low F1",
+        ],
+        [
+            "Ours — WEKA RF (Desc+CWE)",
+            f"{stats['sample_total']:,} NVD (2019–2023)",
+            "4 classes CVSS v3.1",
+            "TF-IDF + CWE + IG + RF (CPU)",
+            f"{rf_cwe['accuracy_pct']:.2f}% Acc | {rf_cwe['macro_f1']:.4f} Macro F1 | {rf_cwe['weighted_roc']:.3f} ROC",
+        ],
+    ]
+    bold_lit = {(4, 0), (5, 0), (6, 0)}
+    if adv:
+        sub_d = adv["submetric_decomposition"]
+        rec_s = sub_d["reconstructed_severity"]
+        bal_svc = next(r for r in adv["direct_models"] if "Balanced" in r["model"])
+        lit_rows.append(
+            [
+                "Ours — Py LinearSVC (Bal.)",
+                f"{stats['sample_total']:,} NVD (2019–2023)",
+                "4 classes CVSS v3.1",
+                "1–2 Gram TF-IDF + CWE (CPU)",
+                f"{bal_svc['accuracy_pct']:.2f}% Acc | {bal_svc['macro_f1']:.4f} Macro F1 | {bal_svc['per_class_f1']['Low']:.3f} Low F1",
+            ]
+        )
+        lit_rows.append(
+            [
+                "Ours — Py 8-Metric Decomp.",
+                f"{stats['sample_total']:,} NVD (2019–2023)",
+                "8 CVSS v3.1 metrics",
+                "1–2 Gram + CWE + 8 LinearSVC (CPU)",
+                f"81.9–97.5% per metric; MAE={sub_d['reconstructed_score_mae']:.3f}; {rec_s['accuracy_pct']:.2f}% Acc",
+            ]
+        )
+        bold_lit.update({(7, 0), (8, 0)})
+
+    add_table_caption(doc, "Table 11. Contextual Comparison of Our Models Against Prior Literature")
     add_styled_table(
         doc,
         ["Study", "Dataset & Scale", "Target / CVSS", "Model & Compute", "Reported Result"],
-        [
-            ["Khazaei et al. [1]", "NVD + OSVDB (older corpus)", "CVSS v2 (3 classes)", "TF-IDF + SVM, RF, Fuzzy (CPU)", "Fuzzy >= SVM & RF (classical BoW baseline)"],
-            ["Han et al. [2]", "NVD descriptions", "Qualitative severity", "Word2Vec + 1-Layer CNN (DL)", "Outperformed BoW + multi-class SVM"],
-            ["Shahid & Debar [3]", "45,926 NVD (2018–2020)", "8 CVSS v3.1 metrics", "8 x Fine-tuned BERT (GPU)", "83.8–96.1% per metric; Score MAE = 0.73"],
-            ["Bonhomme & Dulaunoy [4]", "600,000+ multi-source", "4 classes (Low–Crit)", "Fine-tuned RoBERTa (GPU)", "82.8% Accuracy (4-class severity)"],
-            [
-                "Ours — RF (Top-500)",
-                f"{stats['sample_total']:,} NVD (2019–2023)",
-                "4 classes CVSS v3.1",
-                "TF-IDF + InfoGain + RF (CPU)",
-                f"{rf500['accuracy_pct']:.2f}% Acc | {rf500['macro_f1']:.4f} Macro F1 | {rf500['weighted_roc']:.3f} ROC",
-            ],
-            [
-                "Ours — RF + ClassBal.",
-                f"{stats['sample_total']:,} NVD (2019–2023)",
-                "4 classes CVSS v3.1",
-                "TF-IDF + IG + ClassBal + RF (CPU)",
-                f"{rf_bal['accuracy_pct']:.2f}% Acc | {rf_bal['macro_f1']:.4f} Macro F1 | {rf_bal['per_class']['Low']['f1']:.3f} Low F1",
-            ],
-            [
-                "Ours — RF (Desc+CWE)",
-                f"{stats['sample_total']:,} NVD (2019–2023)",
-                "4 classes CVSS v3.1",
-                "TF-IDF + CWE + IG + RF (CPU)",
-                f"{rf_cwe['accuracy_pct']:.2f}% Acc | {rf_cwe['macro_f1']:.4f} Macro F1 | {rf_cwe['weighted_roc']:.3f} ROC",
-            ],
-        ],
-        col_widths_cm=[3.1, 3.0, 2.5, 3.3, 4.1],
-        font_size=8.8,
-        bold_cells={(4, 0), (5, 0), (6, 0)},
+        lit_rows,
+        col_widths_cm=[3.2, 2.9, 2.5, 3.3, 4.1],
+        font_size=8.6,
+        bold_cells=bold_lit,
     )
 
     add_subsection_heading(doc, "6.2 Domain-Level Error Analysis")

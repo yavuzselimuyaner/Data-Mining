@@ -30,6 +30,11 @@ This repository contains the complete, reproducible data-mining pipeline, WEKA 3
 | `RandomForest (-I 100)` + `ClassBalancer` | Top-500 InfoGain | 67.98 | **0.5627** | 0.4820 | **0.278** |
 | `RandomForest (-I 100)` (**Desc + CWE ID**) | Top-500 InfoGain | **69.87** | 0.5373 | **0.5042** | 0.189 |
 | `RandomForest (-I 100)` (**Temporal 2019–22 → 2023**) | Top-500 InfoGain | 68.05 | 0.4848 | 0.4659 | 0.025 |
+| `LinearSVC (Balanced)` *(Python Extended)* | 1–2 Gram TF-IDF + CWE | 70.27 | **0.5994** | 0.5205 | **0.344** |
+| `LightGBM` *(Python Extended)* | 1–2 Gram (Top-3000) + CWE | 70.97 | 0.5710 | 0.5256 | 0.242 |
+| **8-Metric CVSS v3.1 Decomposition** *(Python, MAE=0.796)* | 1–2 Gram TF-IDF + CWE | **71.91** | 0.5769 | **0.5419** | 0.173 |
+
+- **GPU Transformer Extension:** A ready-to-run Colab Pro notebook for fine-tuning `ehsanaghaei/SecureBERT` on the exact same 20,000 CVEs is included at [`notebooks/CVSS_SecureBERT_ColabPro.ipynb`](notebooks/CVSS_SecureBERT_ColabPro.ipynb).
 
 - **Domain Error Analysis (2023 Test Set):** **89.99%** of all misclassifications occur between immediately adjacent severity tiers (`Medium ↔ High`, `High ↔ Critical`), confirming strong ordinal structure.
 
