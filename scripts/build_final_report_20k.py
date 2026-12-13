@@ -278,10 +278,10 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
             p_r.add_run().add_picture(io.BytesIO(img2), width=Cm(2.5))
 
     p_sp = doc.add_paragraph()
-    p_sp.paragraph_format.space_before = Pt(36)
+    p_sp.paragraph_format.space_before = Pt(20)
     p_sp.paragraph_format.space_after = Pt(6)
     p_sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_sp.paragraph_format.line_spacing = 1.5
+    p_sp.paragraph_format.line_spacing = 1.35
     format_run(p_sp.add_run("COM4569 / CMP4569 DATA MINING\n"), size=12.0, bold=True, color=NAVY_RGB)
     format_run(p_sp.add_run("2026–2027 Fall Semester\n"), size=12.0, color=MUTED_RGB)
     format_run(p_sp.add_run("TERM PROJECT FINAL REPORT"), size=12.0, bold=True, color=DARK_TEXT)
@@ -291,7 +291,7 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
     tcell = title_tbl.cell(0, 0)
     tcell.width = Cm(15.6)
     set_cell_shading(tcell, LIGHT_HEADER_HEX)
-    set_cell_margins(tcell, top=180, bottom=180, left=180, right=180)
+    set_cell_margins(tcell, top=120, bottom=120, left=160, right=160)
     tcell._tc.get_or_add_tcPr().append(
         parse_xml(
             f'<w:tcBorders {nsdecls("w")}>'
@@ -303,7 +303,7 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
     )
     tp = tcell.paragraphs[0]
     tp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    tp.paragraph_format.line_spacing = 1.5
+    tp.paragraph_format.line_spacing = 1.35
     tp.paragraph_format.space_before = Pt(0)
     tp.paragraph_format.space_after = Pt(0)
     format_run(
@@ -315,9 +315,9 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
 
     p_tm = doc.add_paragraph()
     p_tm.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_tm.paragraph_format.space_before = Pt(28)
-    p_tm.paragraph_format.space_after = Pt(8)
-    p_tm.paragraph_format.line_spacing = 1.5
+    p_tm.paragraph_format.space_before = Pt(16)
+    p_tm.paragraph_format.space_after = Pt(4)
+    p_tm.paragraph_format.line_spacing = 1.25
     format_run(p_tm.add_run("Team Members"), size=12.0, bold=True, color=NAVY_RGB)
 
     add_styled_table(
@@ -330,15 +330,15 @@ def build_cover_page(doc: Document, img1: bytes | None, img2: bytes | None) -> N
             ["19290802", "Eren Çoban", "COM", "Classification experiments (ZeroR, MNB, Linear SVM, RF, ClassBalancer)"],
             ["22290884", "Haluk Baran Akbulut", "COM", "Evaluation, CWE & temporal experiments, domain error analysis, report & demo"],
         ],
-        col_widths_cm=[2.4, 3.6, 1.3, 8.7],
-        font_size=10.5,
+        col_widths_cm=[2.2, 3.6, 1.2, 9.0],
+        font_size=10.0,
     )
 
     p_date = doc.add_paragraph()
     p_date.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_date.paragraph_format.space_before = Pt(34)
+    p_date.paragraph_format.space_before = Pt(14)
     p_date.paragraph_format.space_after = Pt(0)
-    p_date.paragraph_format.line_spacing = 1.5
+    p_date.paragraph_format.line_spacing = 1.35
     format_run(p_date.add_run("Ankara, Turkey\nDecember 13, 2026"), size=12.0, color=MUTED_RGB)
 
 
@@ -434,23 +434,25 @@ def build_report(
     add_subsection_heading(doc, "1.2 Related Work")
     add_body_p(
         doc,
-        "Khazaei et al. [1] studied automated CVSS severity prediction using vulnerability disclosures collected from "
-        "the NVD and the Open Source Vulnerability Database (OSVDB). Their preprocessing pipeline transformed raw "
-        "textual descriptions into numerical representations through tokenization, stop-word removal, stemming, TF-IDF "
-        "weighting, and dimensionality reduction. They compared Support Vector Machines (SVM), Random Forest, and "
-        "fuzzy inference systems to map extracted lexical features to CVSS scores. Their results demonstrated that the "
-        "fuzzy approach performed comparably to—and in several configurations outperformed—SVM and Random Forest, "
-        "showing that unstructured vulnerability descriptions contain strong predictive cues for severity triage.",
+        "Khazaei et al. [1] studied automated CVSS score prediction using vulnerability disclosures and corresponding "
+        "CVSS ratings extracted from the Open Source Vulnerability Database (OSVDB) matched with CVE records. Their "
+        "preprocessing pipeline transformed raw textual descriptions into structured feature vectors through "
+        "text-mining operations including tokenization, stop-word removal, stemming, TF-IDF weighting, and "
+        "dimensionality reduction. They compared Support Vector Machines (SVM), Random Forest, and a proposed Mamdani "
+        "fuzzy inference system to predict CVSS severity levels. In their evaluation, the Mamdani fuzzy system "
+        "achieved 88% accuracy, performing comparably to and outperforming both the SVM and Random Forest baselines "
+        "while remaining faster and simpler to deploy.",
     )
     add_body_p(
         doc,
-        "Han et al. [2] predicted qualitative vulnerability severity levels directly from CVE descriptions alone using "
-        "a curated corpus of NVD records. Instead of sparse bag-of-words vectors, their preprocessing cleaned the text "
-        "and mapped tokens to dense continuous word embeddings trained with Word2Vec. As their modeling technique, "
-        "they constructed a one-layer Convolutional Neural Network (CNN) designed to capture local phrase-level "
-        "indicators of vulnerability severity across variable-length descriptions. Their CNN consistently outperformed "
-        "traditional bag-of-words and multi-class SVM baselines in accuracy and F1-score, underscoring the importance "
-        "of discriminative lexical expressions.",
+        "Han et al. [2] predicted multi-class software vulnerability severity levels directly from textual CVE "
+        "descriptions alone, compiling a curated dataset of 23,732 CVE/NVD vulnerability records published between "
+        "1999 and 2016 (balanced across four severity classes with 5,933 instances per class, plus a 600-record 2016 "
+        "evaluation subset). Rather than sparse bag-of-words features, their preprocessing cleaned the descriptions and "
+        "encoded tokens as 300-dimensional dense word embeddings trained with Word2Vec. As their modeling technique, "
+        "they built a one-layer Convolutional Neural Network (CNN) to capture local phrase-level severity patterns. "
+        "Under optimal tuning, their CNN achieved 81.6% overall accuracy (81.8% precision, 81.5% recall, and 0.816 "
+        "F1-measure), outperforming traditional bag-of-words and multi-class SVM baselines.",
     )
     add_body_p(
         doc,
@@ -735,11 +737,16 @@ def build_report(
     best_low_idx = max(range(len(main_rows)), key=lambda i: main_rows[i]["per_class"]["Low"]["f1"])
 
     t5_rows = []
+    short_clf_map = {
+        "NaiveBayesMultinomial": "Multinomial NB",
+        "LinearSVM (SGD)": "Linear SVM (SGD)",
+        "RandomForest (-I 100)": "Random Forest (-I 100)",
+    }
     for r in main_rows:
         pc = r["per_class"]
         t5_rows.append(
             [
-                r["classifier"],
+                short_clf_map.get(r["classifier"], r["classifier"]),
                 r["feature_set"],
                 f"{r['accuracy_pct']:.2f}",
                 f"{r['macro_f1']:.4f}",
@@ -757,7 +764,7 @@ def build_report(
         doc,
         ["Classifier", "Feature Set", "Acc (%)", "Macro F1", "Kappa", "Low F1", "Med F1", "High F1", "Crit F1", "Time (s)"],
         t5_rows,
-        col_widths_cm=[3.2, 2.8, 1.3, 1.4, 1.25, 1.15, 1.2, 1.2, 1.2, 1.3],
+        col_widths_cm=[3.5, 2.7, 1.25, 1.35, 1.2, 1.15, 1.2, 1.2, 1.2, 1.25],
         right_align_cols={2, 3, 4, 5, 6, 7, 8, 9},
         font_size=8.5,
         bold_cells={(best_acc_idx, 2), (best_mf1_idx, 3), (best_kap_idx, 4), (best_low_idx, 5)},
@@ -987,9 +994,9 @@ def build_report(
             doc,
             ["CVSS v3.1 Metric", "Acc (%)", "Macro F1", "CVSS v3.1 Metric", "Acc (%)", "Macro F1"],
             t10_rows,
-            col_widths_cm=[4.2, 1.9, 1.9, 4.2, 1.9, 1.9],
+            col_widths_cm=[4.5, 1.75, 1.75, 4.5, 1.75, 1.75],
             right_align_cols={1, 2, 4, 5},
-            font_size=9.2,
+            font_size=9.0,
         )
 
     # =========================================================================
@@ -1023,8 +1030,8 @@ def build_report(
     )
 
     lit_rows = [
-        ["Khazaei et al. [1]", "NVD + OSVDB (older corpus)", "CVSS v2 (3 classes)", "TF-IDF + SVM, RF, Fuzzy (CPU)", "Fuzzy >= SVM & RF (classical BoW baseline)"],
-        ["Han et al. [2]", "NVD descriptions", "Qualitative severity", "Word2Vec + 1-Layer CNN (DL)", "Outperformed BoW + multi-class SVM"],
+        ["Khazaei et al. [1]", "OSVDB + CVE corpus", "CVSS v2 scores", "TF-IDF + SVM, RF, Fuzzy (CPU)", "88% Acc (Mamdani fuzzy > SVM & RF)"],
+        ["Han et al. [2]", "23,732 NVD (1999–2016)", "4 balanced classes", "Word2Vec + 1-Layer CNN (DL)", "81.6% Acc | 0.816 F1-measure"],
         ["Shahid & Debar [3]", "45,926 NVD (2018–2020)", "8 CVSS v3.1 metrics", "8 x Fine-tuned BERT (GPU)", "83.8–96.1% per metric; Score MAE = 0.73"],
         ["Bonhomme & Dulaunoy [4]", "600,000+ multi-source", "4 classes (Low–Crit)", "Fine-tuned RoBERTa (GPU)", "82.8% Accuracy (4-class severity)"],
         [
